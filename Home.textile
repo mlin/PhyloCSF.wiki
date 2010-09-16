@@ -72,8 +72,8 @@ h3. Evaluate a complete ORF (boundaries, strand and reading frame known)
 
 Suppose we have the alignment of a complete open reading frame, beginning at the start codon and ending immediately before the stop codon. This is the type of input one would typically provide to "PAML":http://abacus.gene.ucl.ac.uk/software/paml.html. The above tal-AA.fa is such an example, and we include it in the main directory of the distribution. Assuming we start in that directory, here's how we'd run PhyloCSF on it:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/12flies tal-AA.fa
-tal-AA.fa	decibans	297.6235
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/12flies PhyloCSF_Examples/tal-AA.fa
+PhyloCSF_Examples/tal-AA.fa	decibans	297.6235
 $ 
 
 After thinking for a few seconds, PhyloCSF reports that its model of protein-coding sequence evolution is strongly preferred over its non-coding model -- by exactly 297.6235 "decibans":http://en.wikipedia.org/wiki/Deciban.
@@ -101,22 +101,22 @@ TTACTATGCTGGCTGGGCTGATAAGTACCATGGGAAAACCATTCCTATCGATGGGGACTTTTTCAGTTATACCCGCCATG
 
 If we try to run this like the last example:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa
-ALDH2.exon5.fa	decibans	-178.9246
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa
+PhyloCSF_Examples/ALDH2.exon5.fa	decibans	-178.9246
 $
 
 It gets a terrible score...what happened?? This exon has phase 1, i.e. it contains an extra nucleotide preceding the first complete codon. PhyloCSF doesn't know that, though, so it evaluated the whole exon out-of-frame. We could trim this extra position off the alignment, but more conveniently, we can ask PhyloCSF to try all three reading frames and report the best:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa -f3
-ALDH2.exon5.fa	decibans	218.2674	1	111
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa --frames=3
+PhyloCSF_Examples/ALDH2.exon5.fa	decibans	218.2674	1	111
 $
 
 There are two extra columns to the output, indicating the relative positions within the sequence of the region PhyloCSF is reporting. These positions are *zero-based, inclusive*. In this case, PhyloCSF has figured out that there's an extra nucleotide at the beginning (position zero), so it's reporting the score of the region from the second nucleotide (position one) through the end of the alignment. In this mode, it will always go to the end of the alignment; this will change later.
 
 Now, suppose we didn't even know the strand of transcription for this exon, in addition to not knowing the reading frame. We can ask for a six-frame search: 
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa -f6
-ALDH2.exon5.fa	decibans	218.2674	1	111	+
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa --frames=6
+PhyloCSF_Examples/ALDH2.exon5.fa	decibans	218.2674	1	111	+
 $
 
 PhyloCSF tries the alignment (as given) in three frames, then reverse-complements it and tries three frames again, and finally reports the best of all six. In this case the '+' indicates the best score was found in the alignment as given, not its reverse complement; it would be '-' otherwise. The relative positions are always counting from the 5'-most position *on the reported strand*, so if the reported strand was '-' then they would be counting from the end of the given alignment.
