@@ -22,7 +22,7 @@ The remainder of this document discusses how to obtain and use the publicly avai
 
 h3. Briefly: What the PhyloCSF software does
 
-*Input:* The user must prepare a nucleotide sequence alignment for PhyloCSF. PhyloCSF can be applied to alignments of complete open reading frames, individual exons, or complete or partial transcripts (i.e. concatenated exons). The alignment should represent orthologous genomic loci from species in one of the phylogenies for which the necessary parameters are available. We currently include parameters for 29 placental mammals and 12 __Drosophila__ species. The input alignment can represent anywhere from two to all of the available species in the selected phylogeny.
+*Input:* The user must prepare a nucleotide sequence alignment for PhyloCSF. PhyloCSF can be applied to alignments of complete open reading frames (ORFs), individual exons, or complete or partial transcripts (i.e. concatenated exons). The alignment should represent orthologous genomic loci from species in one of the phylogenies for which the necessary parameters are available. We currently include parameters for 29 placental mammals and 12 __Drosophila__ species. The input alignment can represent anywhere from two to all of the available species in the selected phylogeny.
 
 *Output:* PhyloCSF outputs a score, positive if the alignment is likely to represent a conserved coding region, and negative otherwise.
 
@@ -61,3 +61,13 @@ ATGCTCGATCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGC
 # The program will pretend U's are T's.
 
 Some other details of the alignment formatting, such as the order of the species and the handling of gaps, depend on whether you're using PhyloCSF to evaluate a given ORF or to search for ORFs within a transcript; we'll elaborate on this shortly.
+
+h2. Running PhyloCSF
+
+h3. Evaluate a complete ORF
+
+h3. Search for the best ORF
+
+h2. Interpreting your results
+
+h2. Batch processing of many alignments
