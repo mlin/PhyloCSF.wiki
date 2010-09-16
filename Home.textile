@@ -77,7 +77,7 @@ After thinking for a few seconds, PhyloCSF reports that its model of protein-cod
 
 When PhyloCSF is run this way, it does not treat any alignment row as a special "reference sequence". The rows can come in any order, as long as the species names can be matched up with leaves in the phylogenetic tree. Every three characters in each sequence is treated as an individual codon, even if they include gaps (in which case, the codon will be marginalized out in the likelihood calculations).
 
-Despite this, you probably do consider one of the rows as a special reference sequence, and you probably want to prepare the alignment such that the reference sequence is ungapped. In principle however, you could ask PhyloCSF to include sites that are deleted in your reference sequence in the calculations.
+Despite this, you probably do consider one of the rows as a special reference sequence, and you probably want to prepare the alignment such that the reference sequence is ungapped. In principle however, you could ask PhyloCSF to include in its calculations sites that are deleted in your reference sequence.
 
 h3. Search for the best ORF
 
