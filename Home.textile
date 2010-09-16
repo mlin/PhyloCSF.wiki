@@ -84,7 +84,7 @@ $
 
 After thinking for a few seconds, PhyloCSF reports that its model of protein-coding sequence evolution is strongly preferred over its non-coding model -- by exactly 297.6235 "decibans":http://en.wikipedia.org/wiki/Deciban.
 
-The first command line parameter tells PhyloCSF where to find the parameters it needs for the phylogeny of interest, which are contained in the PhyloCSF_Parameters subdirectory of the distribution. The filename is actually a prefix to several other files found in that directory (12flies.nh, 12flies_coding.ECM and 12flies_noncoding.ECM). If you were analyzing mammals instead of flies, you would say 29mammals instead of 12flies.
+The first command line parameter @PhyloCSF_Parameters/12flies@ tells PhyloCSF where to find the parameters it needs for the phylogeny of interest, which are contained in the PhyloCSF_Parameters subdirectory of the distribution. The filename is actually a prefix to several other files found in that directory (12flies.nh, 12flies_coding.ECM and 12flies_noncoding.ECM). If you were analyzing mammals instead of flies, you would say 29mammals instead of 12flies.
 
 h3. Evaluate an individual exon (boundaries known, strand and/or reading frame unknown)
 
