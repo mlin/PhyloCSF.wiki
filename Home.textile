@@ -85,11 +85,12 @@ h3. Evaluate a complete ORF (boundaries, strand and reading frame known)
 
 Suppose we have the alignment of a complete open reading frame, beginning at the start codon and ending immediately before the stop codon. This is the type of input one would typically provide to "PAML":http://abacus.gene.ucl.ac.uk/software/paml.html. The above tal-AA.fa is such an example, and it's included in the the distribution. Assuming we start in the main directory of the distribution, here's how we'd run PhyloCSF on it (on a Mac; obviously substitute the appropriate architecture):
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/12flies PhyloCSF_Examples/tal-AA.fa
+bc. $ chmod +x PhyloCSF.Darwin.i386 # if necessary
+$ ./PhyloCSF.Darwin.i386 PhyloCSF_Parameters/12flies PhyloCSF_Examples/tal-AA.fa
 PhyloCSF_Examples/tal-AA.fa	decibans	297.6235
 $ 
 
-After thinking for a few seconds, PhyloCSF reports that its model of protein-coding sequence evolution is strongly preferred over its non-coding model -- by exactly 297.6235 "decibans":http://en.wikipedia.org/wiki/Deciban.
+PhyloCSF thinks for a few seconds and reports that its model of protein-coding sequence evolution is strongly preferred over its non-coding model -- by exactly 297.6235 "decibans":http://en.wikipedia.org/wiki/Deciban.
 
 The first command line parameter @PhyloCSF_Parameters/12flies@ tells PhyloCSF where to find the parameters it needs for the phylogeny of interest, which are contained in the PhyloCSF_Parameters subdirectory of the distribution. The filename is actually a prefix to several other files found in that directory (12flies.nh, 12flies_coding.ECM and 12flies_noncoding.ECM). If you were analyzing mammals instead of flies, you would say 29mammals instead of 12flies.
 
@@ -114,13 +115,13 @@ TTACTATGCTGGCTGGGCTGATAAGTACCATGGGAAAACCATTCCTATCGATGGGGACTTTTTCAGTTATACCCGCCATG
 
 If we try to run this like the last example:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa
+bc. $ ./PhyloCSF.Darwin.i386 PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa
 PhyloCSF_Examples/ALDH2.exon5.fa	decibans	-178.9246
 $
 
-It gets a terrible score...what happened?? This exon has phase 1, i.e. it contains an extra nucleotide preceding the first complete codon. PhyloCSF doesn't know that, though, so it evaluated the whole exon out-of-frame. We could trim this extra position off the alignment, but more conveniently, we can ask PhyloCSF to try all three reading frames and report the best:
+It gets a terrible score...what happened?? This exon has phase=1, i.e. it contains an extra nucleotide preceding the first complete codon. PhyloCSF doesn't know that, though, so it evaluated the whole exon out-of-frame. We could trim this extra position off the alignment, but more conveniently, we can ask PhyloCSF to try all three reading frames and report the best:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa --frames=3
+bc. $ ./PhyloCSF.Darwin.i386 PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa --frames=3
 PhyloCSF_Examples/ALDH2.exon5.fa	decibans	218.2674	1	111
 $
 
@@ -128,7 +129,7 @@ There are two extra columns to the output, indicating the relative positions wit
 
 Now, suppose we didn't even know the strand of transcription for this exon, in addition to not knowing the reading frame. We can ask for a six-frame search: 
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa --frames=6
+bc. $ ./PhyloCSF.Darwin.i386 PhyloCSF_Parameters/29mammals PhyloCSF_Examples/ALDH2.exon5.fa --frames=6
 PhyloCSF_Examples/ALDH2.exon5.fa	decibans	218.2674	1	111	+
 $
 
@@ -140,9 +141,9 @@ Now suppose we have an alignment of a (possibly incomplete) transcript model inc
 
 For this example, we downloaded the complete mRNA of mouse __Aldh2__ ("NM_009656.3":http://www.ncbi.nlm.nih.gov/nuccore/142371450?report=fasta) and its human ("NM_000690.2":http://www.ncbi.nlm.nih.gov/nuccore/25777731?report=fasta) and dog ("XM_848535.1":http://www.ncbi.nlm.nih.gov/nuccore/73995213?report=fasta) orthologs. Then we aligned them using EBI's web server for "MUSCLE":http://www.ebi.ac.uk/Tools/muscle/index.html. The results are in @PhyloCSF_Examples/Aldh2.mRNA.fa@ (not reproduced here due to length). Note that we are using the mouse mRNA as the reference sequence, demonstrating the program's agnosticism to the species order.
 
-First, let's run this more or less as in the preceding section, trying the complete alignment in three frames:
+First, let's see what happens if we run this more or less as in the preceding section, trying the complete alignment in three frames:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --frames=3 --removeRefGaps --aa
+bc. $ ./PhyloCSF.Darwin.i386 PhyloCSF_Parameters/29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --frames=3 --removeRefGaps --aa
 PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	1910.4972	1	2206	FSSPPYLHRCEP*APATLLGAHTTLARLSQGSANSISDLALGARGRAP*AVRGWDSLTTPPCLRLPLAAAGGGGEDLFFNAAVALRSARLLSAPFGSARPFQFSSGQLSSAQFSMLRAALTTVRRGPRLSRLLSAAATSAVPAPNHQPEVFCNQIFINNEWHDAVSRKTFPTVNPSTGEVICQVAEGNKEDVDKAVKAARAAFQLGSPWRRMDASDRGRLLYRLADLIERDRTYLAALETLDNGKPYVISYLVDLDMVLKCLRYYAGWADKYHGKTIPIDGDFFSYTRHEPVGVCGQIIPWNFPLLMQAWKLGPALATGNVVVMKVAEQTPLTALYVANLIKEAGFPPGVVNIVPGFGPTAGAAIASHEGVDKVAFTGSTEVGHLIQVAAGSSNLKRVTLELGGKSPNIIMSDADMDWAVEQAHFALFFNQGQCCCAGSRTFVQENVYDEFVERSVARAKSRVVGNPFDSRTEQGPQVDETQFKKILGYIKSGQQEGAKLLCGGGAAADRGYFIQPTVFGDVKDGMTIAKEEIFGPVMQILKFKTIEEVVGRANDSKYGLAAAVFTKDLDKANYLSQALQAGTVWINCYDVFGAQSPFGGYKMSGSGRELGEYGLQAYTEVKTVTVKVPQKNS*SGMPASSARTRKPNKIY*EKPPHTLRLQRETPSPKCLGSRKNFINRAGLVGGKAPDKLGRG*SSMQTDHASRCAGCCLQPAVPKQQMSNKNQQIKATGSVL
 $
 
@@ -152,7 +153,7 @@ Note that although the alignment gets a high score overall, it contains some sto
 
 We can ask PhyloCSF to examine all start-to-stop ORFs __within__ the transcript, and report the best:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --orf=ATGStop --frames=3 --removeRefGaps --aa
+bc. $ ./PhyloCSF.Darwin.i386 PhyloCSF_Parameters/29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --orf=ATGStop --frames=3 --removeRefGaps --aa
 PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	2013.9264	343	1899	MLRAALTTVRRGPRLSRLLSAAATSAVPAPNHQPEVFCNQIFINNEWHDAVSRKTFPTVNPSTGEVICQVAEGNKEDVDKAVKAARAAFQLGSPWRRMDASDRGRLLYRLADLIERDRTYLAALETLDNGKPYVISYLVDLDMVLKCLRYYAGWADKYHGKTIPIDGDFFSYTRHEPVGVCGQIIPWNFPLLMQAWKLGPALATGNVVVMKVAEQTPLTALYVANLIKEAGFPPGVVNIVPGFGPTAGAAIASHEGVDKVAFTGSTEVGHLIQVAAGSSNLKRVTLELGGKSPNIIMSDADMDWAVEQAHFALFFNQGQCCCAGSRTFVQENVYDEFVERSVARAKSRVVGNPFDSRTEQGPQVDETQFKKILGYIKSGQQEGAKLLCGGGAAADRGYFIQPTVFGDVKDGMTIAKEEIFGPVMQILKFKTIEEVVGRANDSKYGLAAAVFTKDLDKANYLSQALQAGTVWINCYDVFGAQSPFGGYKMSGSGRELGEYGLQAYTEVKTVTVKVPQKNS
 $
 
@@ -164,8 +165,8 @@ Furthermore, if we didn't even known the strand of transcription for the alignme
 
 h3. Command-line options
 
-bc.. $ MacOSX.i386/PhyloCSF --help
-usage: PhyloCSF.native /path/to/parameters [file1 file2 ...]
+bc.. $ ./PhyloCSF.Darwin.i386 --help
+usage: PhyloCSF.Darwin.i386 /path/to/parameters [file1 file2 ...]
 input will be read from stdin if no filenames are given.
 
 options:
@@ -188,11 +189,16 @@ options:
                         are removed individually; be careful about reading
                         frame). By default, it is an error for the reference
                         sequence to contain gaps
-  --allowRefGaps        allow the reference sequence contain gaps (each group
-                        of three nucleotide columns in the consensus alignment
-                        is treated as a codon site; be careful about reading
-                        frame)
+  --allowRefGaps        allow the reference sequence to contain gaps (each
+                        group of three nucleotide columns in the consensus
+                        alignment is treated as a codon site; be careful about
+                        reading frame)
+  --species=Species1,Species2,...
+                        hint that only this subset of species will be used in
+                        any of the alignments; this does not change the
+                        calculation mathematically, but can speed it up
   --debug               print stack traces for all exceptions
+
 
 h2. Interpreting your results
 
