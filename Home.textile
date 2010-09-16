@@ -67,10 +67,22 @@ h2. Running PhyloCSF
 
 h3. Evaluate a complete ORF
 
-Suppose we have the alignment of a complete open reading frame, beginning at the start codon and ending immediately before the stop codon. This is the type of input one would typically provide to "PAML":http://abacus.gene.ucl.ac.uk/software/paml.html. The above tal-AA.fa is such an example.
+Suppose we have the alignment of a complete open reading frame, beginning at the start codon and ending immediately before the stop codon. This is the type of input one would typically provide to "PAML":http://abacus.gene.ucl.ac.uk/software/paml.html. The above tal-AA.fa is such an example, and we include it in the main directory of the distributions. Assuming we start in that directory, here's how we'd run PhyloCSF on it:
+
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/12flies tal-AA.fa
+tal-AA.fa	decibans	302.2712
+$ 
+
+After thinking for a few seconds, PhyloCSF reports that its model of protein-coding sequence evolution is strongly preferred over its non-coding model -- by exactly 302.2712 "decibans":http://en.wikipedia.org/wiki/Deciban.
+
+When PhyloCSF is run this way, it does not treat any row in the alignment as a special "reference species". The rows can come in any order, as long as the species names can be matched up with leaves in the phylogenetic tree. Every three characters in each sequence is treated as an individual codon, even if they include gaps (in which case, the codon will be marginalized out in the likelihood calculations).
+
+Despite this, you probably do consider one of the rows as a special reference sequence, and you probably want to prepare the alignment such that the reference sequence is ungapped. In principle however, you could ask PhyloCSF to include sites that are deleted in your reference sequence in the calculations.
 
 h3. Search for the best ORF
 
 h2. Interpreting your results
 
 h2. Batch processing of many alignments
+
+h2. When things go wrong
