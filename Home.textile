@@ -32,14 +32,12 @@ You can download the PhyloCSF software from this GitHub repository, either as so
 
 The current version was released on 2008-08-17.
 
-h3. Binary distribution
-
-"tgz":http://github.com/mlin/PhyloCSF/tarball/20100816-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816-exe
+*Binary distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100816-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816-exe
 
 The distribution includes the executables for 32-bit Linux, 64-bit Linx, and 32-bit Mac OS X. GPG signatures are also included for each executable (see the README file).
 
-h3. Source code distribution
-
-"tgz":http://github.com/mlin/PhyloCSF/tarball/20100816 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816
+*Source code distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100816 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816
 
 See the README file for information about dependencies and compilation.
+
+Lastly, you can of course browse this GitHub repository to see the bleeding edge.
