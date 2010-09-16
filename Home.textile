@@ -37,3 +37,20 @@ The distribution includes the executables for 32-bit Linux, 64-bit Linx, and 32-
 *Source code distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100816 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816
 
 The source code is in "OCaml":http://caml.inria.fr/ and compiling it requires an extensive toolchain that is probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the README file for information about dependencies and compilation.
+
+h2. Preparing alignments
+
+PhyloCSF expects alignments in Multi-FASTA format. Here's an example, representing the complete ORF of "tal-AA":http://flybase.org/reports/FBgn0259733.html in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseduoobscura__, __D. willistoni__, and __D. virilis__.
+
+bc. >dmel|chr3R:9,639,593-9,639,688|
+ATG------CTGGATCCCACTGGAACATACCGGCGACCACGCGACACGCAGGACTCCCGCCAAAAGAGGCGACAGGACTGCCTGGATCCAACCGGGCAGTAC
+>dana
+ATG------CTGGATCCCACAGGAACGTACAGGCGACCCCGCGACTCGCAGGACACACGCCAGAAGCGGCGCCAGGATTGCCTGGATCCAACCGGGCAGTAC
+>dpse
+ATG------CTGGATCCCACAGGAACCTACCGTCGCCCACGCGACACAAAAGACACACGCCAGAAACGGCGTCAGGACTGCCTAGATCCCACCGGGCAGTAC
+>dwil
+ATG------CTGGATCCAACTGGTACATATCGCCGACCAAGGGATACACAGGACACACGCCATAAACGGC---------GCCTGGATCCAACTGGACAATAT
+>dvir
+ATGCTCGATCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGCGCTGGATCCTACCGGGCAGTAC
+
+p. The species names in each header must match those in the phylogenetic tree. Everything including and after the first | (pipe) in a header is ignored.
