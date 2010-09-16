@@ -66,9 +66,9 @@ Details:
 
 h2. Running PhyloCSF
 
-h3. Evaluate a complete ORF
+h3. Evaluate a complete ORF (boundaries, strand and reading frame known)
 
-Suppose we have the alignment of a complete open reading frame, beginning at the start codon and ending immediately before the stop codon. This is the type of input one would typically provide to "PAML":http://abacus.gene.ucl.ac.uk/software/paml.html. The above tal-AA.fa is such an example, and we include it in the main directory of the distributions. Assuming we start in that directory, here's how we'd run PhyloCSF on it:
+Suppose we have the alignment of a complete open reading frame, beginning at the start codon and ending immediately before the stop codon. This is the type of input one would typically provide to "PAML":http://abacus.gene.ucl.ac.uk/software/paml.html. The above tal-AA.fa is such an example, and we include it in the main directory of the distribution. Assuming we start in that directory, here's how we'd run PhyloCSF on it:
 
 bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/12flies tal-AA.fa
 tal-AA.fa	decibans	302.2712
@@ -76,10 +76,16 @@ $
 
 After thinking for a few seconds, PhyloCSF reports that its model of protein-coding sequence evolution is strongly preferred over its non-coding model -- by exactly 302.2712 "decibans":http://en.wikipedia.org/wiki/Deciban.
 
-h3. Search for the best ORF
+The first command line parameter tells PhyloCSF where to find the parameters it needs for the phylogeny of interest, which are contained in the PhyloCSF_Parameters subdirectory of the distribution. The filename is actually a prefix to several other files found in that directory (12flies.nh, 12flies_coding.ECM and 12flies_noncoding.ECM). If you were analyzing mammals instead of flies, you would say 29mammals instead of 12flies.
+
+h3. Evaluate an individual exon (boundaries known, strand and/or reading frame unknown)
+
+h3. Search for the best ORF within a transcript alignment (boundaries, strand and/or reading frame unknown)
 
 h2. Interpreting your results
 
+h2. When things go wrong
+
 h2. Batch processing of many alignments
 
-h2. When things go wrong
+PhyloCSF will stop everything if it encounters a basic problem with the way an alignment is formatted (file not found, unknown species, invalid characters, etc.), as this suggests you need to make adjustments to your pipeline. For other errors, such as numerical convergence problems or no ORFs found in ORF search mode, PhyloCSF will report the problem and move on to the next alignment.
