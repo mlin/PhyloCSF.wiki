@@ -1,10 +1,13 @@
+
 h1. PhyloCSF
 
-Repository maintained by "Mike Lin":http://www.broadinstitute.org/~mlin
+<img src="http://mlin.github.com/PhyloCSF/PhyloCSF.png" width="400"/>
+
+Maintainer: "Mike Lin":http://www.broadinstitute.org/~mlin
 
 h2. Introduction
 
-PhyloCSF is a method to determine whether a multi-species nucleotide sequence alignment is likely to represent a protein-coding region, based on the evolutionary signatures characteristic to conserved coding regions (CSF = Codon Substitution Frequencies). One of PhyloCSF's current main applications is to help distinguish protein-coding and non-coding RNAs represented among novel transcript models obtained from high-throughput transcriptome sequencing.
+PhyloCSF is a method to determine whether a multi-species nucleotide sequence alignment is likely to represent a protein-coding region, based on the evolutionary signatures characteristic to conserved coding regions (CSF = Codon Substitution Frequencies). One of PhyloCSF's salient applications is to help distinguish protein-coding and non-coding RNAs represented among novel transcript models obtained from high-throughput transcriptome sequencing.
 
 The mathematical details of the method, and some benchmarks of its discriminatory power, are described in this preprint (see "WP:Preprint":http://en.wikipedia.org/wiki/Preprint). Please cite this preprint if you use PhyloCSF.
 
@@ -117,7 +120,7 @@ bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa -f6
 ALDH2.exon5.fa	decibans	218.2674	1	111	+
 $
 
-PhyloCSF tries the alignment (as given) in three frames, then reverse-complements it and tries three frames again, and finally reports the best of all six. In this case the '+' indicates the best score was found in the alignment as given, not its reverse complement; it would be '-' otherwise. The relative positions are always counting from the 5'-most position *on the reported strand*, so if the reported strand was - then they would be counting from the end of the given alignment.
+PhyloCSF tries the alignment (as given) in three frames, then reverse-complements it and tries three frames again, and finally reports the best of all six. In this case the '+' indicates the best score was found in the alignment as given, not its reverse complement; it would be '-' otherwise. The relative positions are always counting from the 5'-most position *on the reported strand*, so if the reported strand was '-' then they would be counting from the end of the given alignment.
 
 h3. Search for the best ORF within a transcript alignment (boundaries, strand and/or reading frame unknown)
 
