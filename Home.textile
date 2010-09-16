@@ -53,4 +53,11 @@ ATG------CTGGATCCAACTGGTACATATCGCCGACCAAGGGATACACAGGACACACGCCATAAACGGC---------G
 >dvir
 ATGCTCGATCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGCGCTGGATCCTACCGGGCAGTAC
 
-p. The species names in each header must match those in the phylogenetic tree. Everything including and after the first | (pipe) in a header is ignored.
+p.
+
+# The species names in each header must match those from the phylogenetic tree in the parameters.
+# Everything including and after the first | (pipe) in a header is ignored.
+# The sequences can contain newlines but not any other whitespace.
+# The program will pretend U's are T's.
+
+Some other details of the alignment formatting, such as the order of the species and the handling of gaps, depend on whether you are using PhyloCSF to evaluate a given ORF or to search for ORFs within a transcript. These will be elaborated upon in the relevant sections of this document.
