@@ -105,7 +105,7 @@ $
 
 It gets a terrible score...what happened?? This exon has phase 1, i.e. it contains an extra nucleotide preceding the first complete codon. PhyloCSF doesn't know that, though, so it evaluated the whole exon out-of-frame. We could trim the alignment before providing it to PhyloCSF, but more conveniently, we can ask PhyloCSF to try all three reading frames and report the best:
 
-bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa -f3
 ALDH2.exon5.fa	decibans	218.2674	1	111
 $
 
