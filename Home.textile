@@ -139,7 +139,7 @@ bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/Aldh2
 PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	1910.4972	1	2206	FSSPPYLHRCEP*APATLLGAHTTLARLSQGSANSISDLALGARGRAP*AVRGWDSLTTPPCLRLPLAAAGGGGEDLFFNAAVALRSARLLSAPFGSARPFQFSSGQLSSAQFSMLRAALTTVRRGPRLSRLLSAAATSAVPAPNHQPEVFCNQIFINNEWHDAVSRKTFPTVNPSTGEVICQVAEGNKEDVDKAVKAARAAFQLGSPWRRMDASDRGRLLYRLADLIERDRTYLAALETLDNGKPYVISYLVDLDMVLKCLRYYAGWADKYHGKTIPIDGDFFSYTRHEPVGVCGQIIPWNFPLLMQAWKLGPALATGNVVVMKVAEQTPLTALYVANLIKEAGFPPGVVNIVPGFGPTAGAAIASHEGVDKVAFTGSTEVGHLIQVAAGSSNLKRVTLELGGKSPNIIMSDADMDWAVEQAHFALFFNQGQCCCAGSRTFVQENVYDEFVERSVARAKSRVVGNPFDSRTEQGPQVDETQFKKILGYIKSGQQEGAKLLCGGGAAADRGYFIQPTVFGDVKDGMTIAKEEIFGPVMQILKFKTIEEVVGRANDSKYGLAAAVFTKDLDKANYLSQALQAGTVWINCYDVFGAQSPFGGYKMSGSGRELGEYGLQAYTEVKTVTVKVPQKNS*SGMPASSARTRKPNKIY*EKPPHTLRLQRETPSPKCLGSRKNFINRAGLVGGKAPDKLGRG*SSMQTDHASRCAGCCLQPAVPKQQMSNKNQQIKATGSVL
 $
 
-We added two options to run it like this, @--removeRefGaps@ to automatically remove alignment columns that are gapped in the reference (mouse) sequence, and @-aa@, which outputs the amino acid translation of the reported region.
+We added two options to run it like this, @--removeRefGaps@ to automatically remove alignment columns that are gapped in the reference (mouse) sequence, and @--aa@, which outputs the amino acid translation of the reported region (in the reference sequence).
 
 Note that although the alignment gets a high score overall, it contains some stop codons (the asterisks in the translation). This is because the mRNA includes UTRs. It doesn't make a great deal of sense to include them in the analysis; if the UTRs were very lengthy, they could wash out the ORF and lead to a negative overall score.
 
