@@ -30,7 +30,7 @@ h3. Briefly: What the PhyloCSF software does
 
 h2. Obtaining the PhyloCSF software
 
-The current version was released on 2008-08-17. Alternatively, you can browse this GitHub repository to see the bleeding edge.
+The current version was released on 2010-08-17. Alternatively, you can browse this GitHub repository to see the bleeding edge.
 
 *Binary distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100817-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20100817-exe
 
