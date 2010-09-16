@@ -22,7 +22,7 @@ The remainder of this document discusses how to obtain and use the publicly avai
 
 h3. Briefly: What the PhyloCSF software does
 
-*Input:* The user must prepare a nucleotide sequence alignment for PhyloCSF. PhyloCSF can applied to alignments of complete open reading frames, individual exons, or complete or partial transcripts (i.e. concatenated exons). The alignment should represent orthologous genomic loci from species in one of the phylogenies for which the necessary parameters are available. We currently include parameters for 29 placental mammals and 12 __Drosophila__ species. The input alignments can represent anywhere from two to all of the available species in the selected phylogeny.
+*Input:* The user must prepare a nucleotide sequence alignment for PhyloCSF. PhyloCSF can be applied to alignments of complete open reading frames, individual exons, or complete or partial transcripts (i.e. concatenated exons). The alignment should represent orthologous genomic loci from species in one of the phylogenies for which the necessary parameters are available. We currently include parameters for 29 placental mammals and 12 __Drosophila__ species. The input alignment can represent anywhere from two to all of the available species in the selected phylogeny.
 
 *Output:* PhyloCSF outputs a score, positive if the alignment is likely to represent a conserved coding region, and negative otherwise.
 
@@ -30,6 +30,12 @@ h2. Obtaining the PhyloCSF software
 
 You can download the PhyloCSF software from this GitHub repository, either as source code or as binary executables for Linux or Mac OS X. The source code is in "OCaml":http://caml.inria.fr/ and compiling it requires an extensive toolchain that is probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries.
 
+The current version was released on 2008-08-17.
+
 h3. Binary distribution
+
+"tgz":http://github.com/mlin/PhyloCSF/tarball/20100816-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816-exe
+
+The distribution includes the executables for 32-bit Linux, 64-bit Linx, and 32-bit Mac OS X. GPG signatures are also included for each executable (see the README file).
 
 h3. Source code distribution
