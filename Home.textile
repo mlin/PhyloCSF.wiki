@@ -38,13 +38,13 @@ The distribution includes the executables for 32-bit Linux, 64-bit Linux, and 32
 
 *Source code distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100825 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100825 | "browse":http://github.com/mlin/PhyloCSF/tree/20100825
 
+The source code is written in Objective Caml, and compiling it requires a toolchain that's probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the README file for information about dependencies and compilation.
+
 <a href="http://caml.inria.fr/">
   <img src="http://caml.inria.fr//pub/logos/caml-powered.80x30.gif"
        alt="Powered by Caml"
        style="border: none;" />
 </a>
-
-The source code is written in Objective Caml, and compiling it requires a toolchain that's probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the README file for information about dependencies and compilation.
 
 h2. Preparing alignments
 
