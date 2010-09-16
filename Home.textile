@@ -28,6 +28,8 @@ h3. Briefly: What the PhyloCSF software does
 
 h2. Obtaining the PhyloCSF software
 
+The current version was released on 2008-08-17. Alternatively, you can browse this GitHub repository to see the bleeding edge.
+
 *Binary distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100816-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816-exe
 
 The distribution includes the executables for 32-bit Linux, 64-bit Linx, and 32-bit Mac OS X. PGP signatures are also included for each executable (see the README file).
@@ -35,5 +37,3 @@ The distribution includes the executables for 32-bit Linux, 64-bit Linx, and 32-
 *Source code distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100816 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816
 
 The source code is in "OCaml":http://caml.inria.fr/ and compiling it requires an extensive toolchain that is probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the README file for information about dependencies and compilation.
-
-The current version was released on 2008-08-17. Lastly, you can of course browse this GitHub repository to see the bleeding edge.
