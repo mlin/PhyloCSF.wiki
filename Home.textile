@@ -198,8 +198,8 @@ options:
                         any of the alignments; this does not change the
                         calculation mathematically, but can speed it up
   --debug               print stack traces for all exceptions
-.
 
+p.
 
 h2. Interpreting your results
 
