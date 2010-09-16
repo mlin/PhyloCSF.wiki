@@ -1,1 +1,21 @@
-Welcome to the PhyloCSF wiki!
+h1. PhyloCSF
+
+
+
+h2. Introduction
+
+PhyloCSF is a method to determine whether a multi-species nucleotide sequence alignment is likely to represent a protein-coding region, based on the evolutionary signatures characteristic to conserved coding regions ("CSF" = Codon Substitution Frequencies). One of PhyloCSF's current main applications is to help distinguish protein-coding and non-coding RNAs represented among novel transcript models obtained from high-throughput transcriptome sequencing.
+
+The mathematical details of the method, and some benchmarks of its discriminatory power, are described in this preprint (see "WP:Preprint":http://en.wikipedia.org/wiki/Preprint). Please cite this preprint if you use PhyloCSF.
+
+* Lin MF, Jungreis I and Kellis M (2010). PhyloCSF: a comparative genomics method for distinguishing protein-coding and non-coding regions. Available from Nature Precedings <>
+
+The following papers also provide relevant background and/or illustrate potential applications.
+
+* Lin MF, Carlson JW, Crosby MA, Matthews BA, et al. (2007). Revisiting the protein-coding gene catalog of Drosophila melanogaster using twelve fly genomes. "Genome Research 17:1823-1836":http://www.genome.org/cgi/content/abstract/gr.6679507v1
+
+* Lin MF, Deoras AN, Rasmussen MD, and Kellis M (2008). Performance and scalability of discriminative metrics for comparative gene identification in 12 Drosophila genomes. "PLoS Comput Biol 4:e1000067":http://www.ploscompbiol.org/doi/pcbi.1000067
+
+* Guttman M, Garber M, Levin JZ, Donaghey J, et al. (2010). Ab initio reconstruction of cell type-specific transcriptomes in mouse reveals the conserved multi-exonic structure of lincRNAs. "Nat Biotech 28: 503-510":http://www.nature.com/nbt/journal/v28/n5/abs/nbt.1633.html
+
+The remainder of this document discusses how to obtain and use the publicly available implementation of PhyloCSF.
