@@ -131,9 +131,28 @@ h3. Search for the best ORF within a transcript alignment (boundaries, strand an
 
 Now suppose we have an alignment of a (possibly incomplete) transcript model including one or more exons, and we're not sure if it contains lengthy UTRs, maybe it's an entirely non-coding RNA. We can ask PhyloCSF to enumerate all possible ORFs above a given length, and report the best-scoring one.
 
-For this example, I downloaded the complete mRNA of mouse __Aldh2__ ("NM_009656.3":http://www.ncbi.nlm.nih.gov/nuccore/142371450?report=fasta) and its human ("NM_000690.2":http://www.ncbi.nlm.nih.gov/nuccore/25777731?report=fasta) and dog ("XM_848535.1":http://www.ncbi.nlm.nih.gov/nuccore/73995213?report=fasta) orthologs. Then I aligned them using EBI's web server for "MUSCLE":http://www.ebi.ac.uk/Tools/muscle/index.html. The results are in @PhyloCSF_Examples/Aldh2.mRNA.fa@ (not reproduced here due to length). Note that we are using the mouse mRNA as the reference sequence, demonstrating the program's agnosticism to the species order.
+For this example, we downloaded the complete mRNA of mouse __Aldh2__ ("NM_009656.3":http://www.ncbi.nlm.nih.gov/nuccore/142371450?report=fasta) and its human ("NM_000690.2":http://www.ncbi.nlm.nih.gov/nuccore/25777731?report=fasta) and dog ("XM_848535.1":http://www.ncbi.nlm.nih.gov/nuccore/73995213?report=fasta) orthologs. Then we aligned them using EBI's web server for "MUSCLE":http://www.ebi.ac.uk/Tools/muscle/index.html. The results are in @PhyloCSF_Examples/Aldh2.mRNA.fa@ (not reproduced here due to length). Note that we are using the mouse mRNA as the reference sequence, demonstrating the program's agnosticism to the species order.
 
-__much more coming__
+First, let's run this more or less as in the preceding section, trying the complete alignment in three frames:
+
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --frames=3 --removeRefGaps --aa
+PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	1910.4972	1	2206	FSSPPYLHRCEP*APATLLGAHTTLARLSQGSANSISDLALGARGRAP*AVRGWDSLTTPPCLRLPLAAAGGGGEDLFFNAAVALRSARLLSAPFGSARPFQFSSGQLSSAQFSMLRAALTTVRRGPRLSRLLSAAATSAVPAPNHQPEVFCNQIFINNEWHDAVSRKTFPTVNPSTGEVICQVAEGNKEDVDKAVKAARAAFQLGSPWRRMDASDRGRLLYRLADLIERDRTYLAALETLDNGKPYVISYLVDLDMVLKCLRYYAGWADKYHGKTIPIDGDFFSYTRHEPVGVCGQIIPWNFPLLMQAWKLGPALATGNVVVMKVAEQTPLTALYVANLIKEAGFPPGVVNIVPGFGPTAGAAIASHEGVDKVAFTGSTEVGHLIQVAAGSSNLKRVTLELGGKSPNIIMSDADMDWAVEQAHFALFFNQGQCCCAGSRTFVQENVYDEFVERSVARAKSRVVGNPFDSRTEQGPQVDETQFKKILGYIKSGQQEGAKLLCGGGAAADRGYFIQPTVFGDVKDGMTIAKEEIFGPVMQILKFKTIEEVVGRANDSKYGLAAAVFTKDLDKANYLSQALQAGTVWINCYDVFGAQSPFGGYKMSGSGRELGEYGLQAYTEVKTVTVKVPQKNS*SGMPASSARTRKPNKIY*EKPPHTLRLQRETPSPKCLGSRKNFINRAGLVGGKAPDKLGRG*SSMQTDHASRCAGCCLQPAVPKQQMSNKNQQIKATGSVL
+$
+
+We added two options to run it like this, @--removeRefGaps@ to automatically remove alignment columns that are gapped in the reference (mouse) sequence, and @-aa@, which outputs the amino acid translation of the reported region.
+
+Note that although the alignment gets a high score overall, it contains some stop codons (the asterisks in the translation). This is because the mRNA includes UTRs. It doesn't make a great deal of sense to include them in the analysis; if the UTRs were very lengthy, they could wash out the ORF and lead to a negative overall score.
+
+We can ask PhyloCSF to examine all start-to-stop ORFs __within__ the transcript, and report the best:
+
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --orf=ATGStop --frames=3 --removeRefGaps --aa
+PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	2013.9264	343	1899	MLRAALTTVRRGPRLSRLLSAAATSAVPAPNHQPEVFCNQIFINNEWHDAVSRKTFPTVNPSTGEVICQVAEGNKEDVDKAVKAARAAFQLGSPWRRMDASDRGRLLYRLADLIERDRTYLAALETLDNGKPYVISYLVDLDMVLKCLRYYAGWADKYHGKTIPIDGDFFSYTRHEPVGVCGQIIPWNFPLLMQAWKLGPALATGNVVVMKVAEQTPLTALYVANLIKEAGFPPGVVNIVPGFGPTAGAAIASHEGVDKVAFTGSTEVGHLIQVAAGSSNLKRVTLELGGKSPNIIMSDADMDWAVEQAHFALFFNQGQCCCAGSRTFVQENVYDEFVERSVARAKSRVVGNPFDSRTEQGPQVDETQFKKILGYIKSGQQEGAKLLCGGGAAADRGYFIQPTVFGDVKDGMTIAKEEIFGPVMQILKFKTIEEVVGRANDSKYGLAAAVFTKDLDKANYLSQALQAGTVWINCYDVFGAQSPFGGYKMSGSGRELGEYGLQAYTEVKTVTVKVPQKNS
+
+Note that the score improved by excluding the UTRs, there are no stop codons in the protein translation, and in fact PhyloCSF found the "Aldh2 protein sequence":http://www.ncbi.nlm.nih.gov/protein/6753036 exactly. 
+
+__TODO: figure illustrating different settings for --orf__
+
+Furthermore, if we didn't even known the strand of transcription for the alignment, we could use @--frames=6@.
 
 h3. Command-line options
 
