@@ -55,6 +55,7 @@ ATG------CTGGATCCAACTGGTACATATCGCCGACCAAGGGATACACAGGACACACGCCATAAACGGC---------G
 >dvir
 ATGCTCGATCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGCGCTGGATCCTACCGGGCAGTAC
 
+# The alignment may represent anywhere from two up to all of the available species in one of the phylogenies for which parameters are available. For example, we include parameters for twelve __Drosophila__ species but our alignment includes only five.
 # The species names in each header must match those from the phylogenetic tree in the parameters.
 # Everything including and after the first | (pipe) in a header is ignored.
 # The sequences can contain newlines but not any other whitespace.
