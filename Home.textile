@@ -68,7 +68,7 @@ Details:
 
 h3. Available phylogenies
 
-__to be written__
+"29mammals":http://mlin.github.com/PhyloCSF/29mammals.nh.png "12flies":http://mlin.github.com/PhyloCSF/12flies.nh.png
 
 h2. Running PhyloCSF
 
