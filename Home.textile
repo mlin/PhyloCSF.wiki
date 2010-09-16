@@ -144,7 +144,7 @@ This theoretical interpretation is nice to have, at least compared to a purely _
 
 *Therefore: please do not claim that anything "is" or "is not" protein-coding based solely on PhyloCSF.* PhyloCSF provides *one* line of evidence either for or against the hypothesis that the input alignment represents a coding region, by examining evolutionary signatures. If you wish to make strong statements about whether you have found coding or non-coding regions, you should complement PhyloCSF with additional lines of evidence, such as homology searches to known protein sequence databases (BLASTX). 
 
-It is also frequently helpful to compare the scores of novel regions with positive and negative control sets, e.g. cross-species alignments of orthologous mRNAs (positive) and long non-coding RNAs (negative) generated using the same alignment pipeline.
+It can also be helpful to compare the scores of novel regions with positive and negative control sets, e.g. cross-species alignments of orthologous mRNAs of known genes (positive) and long non-coding RNAs or even random non-coding regions (negative), generated using the same alignment pipeline.
 
 h2. When things go wrong
 
