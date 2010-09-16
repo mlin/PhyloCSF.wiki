@@ -59,9 +59,9 @@ ATGCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGCGCTGGA
 
 Details:
 * The alignment may represent anywhere from two up to all of the available species in one of the phylogenies for which parameters are available (see below). For example, we provide parameters for twelve __Drosophila__ species but the above alignment includes only five.
-* The reference sequence (first row) must be ungapped, to ensure the reading frame is unambiguous.
-* The order of the rows does not matter, as long as the species name in each header line can be matched up with the leaves of the phylogenetic tree in the parameters. In particular, any available species can be used as the reference sequence, as long as it comes first and is ungapped.
-* Any gapped codons in a non-reference sequence are marginalized out (standard for phylogenetic likelihood calculations)
+* By default, the reference sequence (first row) must be ungapped, to ensure the reading frame is completely unambiguous. This can, however, be relaxed using command-line options.
+* The order of the rows does not matter, as long as the species name in each header line can be matched up with the leaves of the phylogenetic tree in the parameters. In particular, any available species can be used as the reference sequence, as long as it comes first.
+* Any gapped codons are marginalized out (standard for phylogenetic likelihood calculations)
 * Everything including and after the first | (pipe) in a header line is ignored.
 * The sequences can contain newlines but not any other whitespace.
 * The program will pretend U's are T's.
@@ -129,7 +129,7 @@ PhyloCSF tries the alignment (as given) in three frames, then reverse-complement
 
 h3. Search for the best ORF within a transcript alignment (boundaries, strand and/or reading frame unknown)
 
-Until now, PhyloCSF may have trimmed off one or two positions or flipped the strand, but it has still been reporting the score evaluated across the entire given alignment. What if we have an alignment of a transcript that includes lengthy UTRs? What if we aren't even sure there's a coding ORF at all? We can ask PhyloCSF to enumerate all possible ORFs above a given length, and report the best-scoring one.
+Now suppose we have an alignment of a (possibly incomplete) transcript model including one or more exons, and we're not sure if it contains lengthy UTRs, maybe it's an entirely non-coding RNA. We can ask PhyloCSF to enumerate all possible ORFs above a given length, and report the best-scoring one.
 
 __to be written__
 
