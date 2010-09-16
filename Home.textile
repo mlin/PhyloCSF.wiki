@@ -1,4 +1,3 @@
-
 h1. PhyloCSF
 
 <img src="http://mlin.github.com/PhyloCSF/PhyloCSF.png" width="400"/>
@@ -124,7 +123,15 @@ PhyloCSF tries the alignment (as given) in three frames, then reverse-complement
 
 h3. Search for the best ORF within a transcript alignment (boundaries, strand and/or reading frame unknown)
 
+Until now, PhyloCSF may have trimmed off one or two positions or flipped the strand, but it has still been reporting the score evaluated across the entire given alignment. What if we have an alignment of a transcript that includes lengthy UTRs? What if we aren't even sure there's a coding ORF at all? We can ask PhyloCSF to enumerate all possible ORFs above a given length, and report the best-scoring one.
+
+__to be written__
+
 h2. Interpreting your results
+
+PhyloCSF outputs a score, positive if the alignment is likely to represent a conserved coding region, and negative otherwise. This score has a precise theoretical interpretation: it quantifies how much more probable the alignment is under PhyloCSF's model of protein-coding sequence evolution than under the non-coding model. As indicated in the output, this __likelihood ratio__ is expressed in units of "decibans":http://en.wikipedia.org/wiki/Deciban. A score of 10 decibans means the coding model is 10:1 more likely than the non-coding model; 20 decibans, 100:1; 30 decibans, 1000:1; and so on. A score of -20 means the non-coding model is 100:1 more likely, and a score of 0 indicates the two models are equally likely.
+
+__much more coming__
 
 *Please do __not__ claim that anything "is" or "is not" protein-coding based solely on PhyloCSF.* PhyloCSF provides *one* line of evidence either for or against the hypothesis that the input alignment represents a coding region, with numerous caveats attached. Some of these caveats include:
 # An alignment with a good score could represent an ancestral coding gene that recently "died" and is now a pseudogene in the species of interest.
@@ -135,6 +142,10 @@ Therefore, if you wish to make strong statements about whether you have found co
 
 h2. When things go wrong
 
+__to be written__
+
 h2. Batch processing of many alignments
+
+__to be written__
 
 PhyloCSF will stop everything if it encounters a basic problem with the way an alignment is formatted (file not found, unknown species, invalid characters, etc.), as this suggests you need to make adjustments to your pipeline. For other errors, such as numerical convergence problems or no ORFs found in ORF search mode, PhyloCSF will report the problem and move on to the next alignment.
