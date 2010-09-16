@@ -1,8 +1,8 @@
 h1. PhyloCSF
 
-[[http://mlin.github.com/PhyloCSF/PhyloCSF.png|align=center]]
-
 Maintainer: "Mike Lin":http://www.broadinstitute.org/~mlin
+
+[[http://mlin.github.com/PhyloCSF/PhyloCSF.png]]
 
 h2. Introduction
 
