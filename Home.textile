@@ -44,7 +44,7 @@ h2. Preparing alignments
 
 PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use; we are considering ways to streamline this, but unfortunately no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseudoobscura__, __D. willistoni__, and __D. virilis__.
 
-h4. tal-AA.fa
+@PhyloCSF_Examples/tal-AA.fa@
 
 pre. >dmel|chr3R:9,639,593-9,639,688|
 ATGCTGGATCCCACTGGAACATACCGGCGACCACGCGACACGCAGGACTCCCGCCAAAAGAGGCGACAGGACTGCCTGGATCCAACCGGGCAGTAC
@@ -90,7 +90,7 @@ h3. Evaluate an individual exon (boundaries known, strand and/or reading frame u
 
 Here's a six-way alignment of the fifth coding exon of __ALDH2__, a highly conserved mammalian gene.
 
-*ALDH2.exon5.fa*
+@PhyloCSF_Examples/ALDH2.exon5.fa@
 
 pre. >Human
 GTATTATGCCGGCTGGGCTGATAAGTACCACGGGAAAACCATCCCCATTGACGGAGACTTCTTCAGCTACACACGCCATGAACCTGTGGGGGTGTGCGGGCAGATCATTCCG
@@ -131,7 +131,9 @@ h3. Search for the best ORF within a transcript alignment (boundaries, strand an
 
 Now suppose we have an alignment of a (possibly incomplete) transcript model including one or more exons, and we're not sure if it contains lengthy UTRs, maybe it's an entirely non-coding RNA. We can ask PhyloCSF to enumerate all possible ORFs above a given length, and report the best-scoring one.
 
-__to be written__
+For this example, I downloaded the complete mRNA of mouse __Aldh2__ ("NM_009656.3":http://www.ncbi.nlm.nih.gov/nuccore/142371450?report=fasta) and its human ("NM_000690.2":http://www.ncbi.nlm.nih.gov/nuccore/25777731?report=fasta) and dog ("XM_848535.1":http://www.ncbi.nlm.nih.gov/nuccore/73995213?report=fasta) orthologs. Then I aligned them using EBI's web server for "MUSCLE":http://www.ebi.ac.uk/Tools/muscle/index.html. The results are in @PhyloCSF_Examples/Aldh2.mRNA.fa@ (not reproduced here due to length). Note that we are using the mouse mRNA as the reference sequence, demonstrating the program's agnosticism to the species order.
+
+__much more coming__
 
 h2. Interpreting your results
 
