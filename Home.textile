@@ -42,6 +42,8 @@ h2. Preparing alignments
 
 PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable but necessary, as no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of "tal-AA":http://flybase.org/reports/FBgn0259733.html in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseduoobscura__, __D. willistoni__, and __D. virilis__.
 
+h4. tal-AA.fa
+
 pre. >dmel|chr3R:9,639,593-9,639,688|
 ATG------CTGGATCCCACTGGAACATACCGGCGACCACGCGACACGCAGGACTCCCGCCAAAAGAGGCGACAGGACTGCCTGGATCCAACCGGGCAGTAC
 >dana
