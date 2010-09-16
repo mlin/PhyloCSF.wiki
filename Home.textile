@@ -137,14 +137,14 @@ h2. Interpreting your results
 
 PhyloCSF outputs a score, positive if the alignment is likely to represent a conserved coding region, and negative otherwise. This score has a precise theoretical interpretation: it quantifies how much more probable the alignment is under PhyloCSF's model of protein-coding sequence evolution than under the non-coding model. As indicated in the output, this __likelihood ratio__ is expressed in units of "decibans":http://en.wikipedia.org/wiki/Deciban. A score of 10 decibans means the coding model is 10:1 more likely than the non-coding model; 20 decibans, 100:1; 30 decibans, 1000:1; and so on. A score of -20 means the non-coding model is 100:1 more likely, and a score of 0 indicates the two models are equally likely.
 
-__much more coming__
+This theoretical interpretation is nice to have, at least compared to a purely __ad hoc__ score. However, if the likelihood ratio is, say, 1000:1 (30 decibans), we shouldn't necessarily take those odds with our own money at stake, for it is based on many simplifying assumptions in the underlying models of sequence evolution, which are not fully satisfied in reality. There are also more general caveats, such as:
+* An alignment with a good score could represent an ancestral coding gene that recently "died" and is now a pseudogene in the species of interest.
+* An alignment with a poor score could be protein-coding in the species of interest, but not conserved in the others.
+* The input alignment may not represent an appropriate orthologous region from some or all of the species. For example, a duplicated pseudogene could be aligned to its parent gene, or more generally, a complex orthology/paralogy situation may not be correctly resolved.
 
-*Please do __not__ claim that anything "is" or "is not" protein-coding based solely on PhyloCSF.* PhyloCSF provides *one* line of evidence either for or against the hypothesis that the input alignment represents a coding region, with numerous caveats attached. Some of these caveats include:
-# An alignment with a good score could represent an ancestral coding gene that recently "died" and is now a pseudogene in the species of interest.
-# An alignment with a poor score could be protein-coding in the species of interest, but not conserved in the others.
-# The input alignment may not represent the correct orthologous region from some or all of the species.
+*Therefore: please do not claim that anything "is" or "is not" protein-coding based solely on PhyloCSF.* PhyloCSF provides *one* line of evidence either for or against the hypothesis that the input alignment represents a coding region, by examining evolutionary signatures. If you wish to make strong statements about whether you have found coding or non-coding regions, you should complement PhyloCSF with additional lines of evidence, such as homology searches to known protein sequence databases (BLASTX). 
 
-Therefore, if you wish to make strong statements about whether you have found coding or non-coding regions, you should complement PhyloCSF with other lines of evidence as well, such as homology searches to known protein sequence databases (BLASTX). 
+It is also frequently helpful to compare the scores of novel regions with positive and negative control sets, e.g. cross-species alignments of orthologous mRNAs (positive) and long non-coding RNAs (negative) generated using the same alignment pipeline.
 
 h2. When things go wrong
 
