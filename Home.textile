@@ -4,7 +4,7 @@ Repository maintained by "Mike Lin":http://www.broadinstitute.org/~mlin
 
 h2. Introduction
 
-PhyloCSF is a method to determine whether a multi-species nucleotide sequence alignment is likely to represent a protein-coding region, based on the evolutionary signatures characteristic to conserved coding regions ("CSF" = Codon Substitution Frequencies). One of PhyloCSF's current main applications is to help distinguish protein-coding and non-coding RNAs represented among novel transcript models obtained from high-throughput transcriptome sequencing.
+PhyloCSF is a method to determine whether a multi-species nucleotide sequence alignment is likely to represent a protein-coding region, based on the evolutionary signatures characteristic to conserved coding regions (CSF = Codon Substitution Frequencies). One of PhyloCSF's current main applications is to help distinguish protein-coding and non-coding RNAs represented among novel transcript models obtained from high-throughput transcriptome sequencing.
 
 The mathematical details of the method, and some benchmarks of its discriminatory power, are described in this preprint (see "WP:Preprint":http://en.wikipedia.org/wiki/Preprint). Please cite this preprint if you use PhyloCSF.
 
@@ -39,3 +39,7 @@ h3. Binary distribution
 The distribution includes the executables for 32-bit Linux, 64-bit Linx, and 32-bit Mac OS X. GPG signatures are also included for each executable (see the README file).
 
 h3. Source code distribution
+
+"tgz":http://github.com/mlin/PhyloCSF/tarball/20100816 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100816
+
+See the README file for information about dependencies and compilation.
