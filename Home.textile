@@ -111,9 +111,13 @@ $
 
 There are two extra columns to the output, indicating the relative positions within the sequence of the region PhyloCSF is reporting. These positions are *zero-based, inclusive*. In this case, PhyloCSF has figured out that there's an extra nucleotide at the beginning (position zero), so it's reporting the score of the region from the second nucleotide (position one) through the end of the alignment. In this mode, it will always go to the end of the alignment; this will change later.
 
-Now, suppose we don't even know the strand of transcription for this exon, in addition to not knowing the reading frame. We can ask for a six-frame search: 
+Now, suppose we didn't even know the strand of transcription for this exon, in addition to not knowing the reading frame. We can ask for a six-frame search: 
 
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa -f6
+ALDH2.exon5.fa	decibans	218.2674	1	111	+
+$
 
+PhyloCSF tries the alignment (as given) in three frames, then reverse-complements it and tries three frames again, and finally reports the best of all six. In this case the '+' indicates the best score was found in the alignment as given, not its reverse complement; it would be '-' otherwise. The relative positions are always counting from the 5'-most position *on the reported strand*, so if the reported strand was - then they would be counting from the end of the given alignment.
 
 h3. Search for the best ORF within a transcript alignment (boundaries, strand and/or reading frame unknown)
 
