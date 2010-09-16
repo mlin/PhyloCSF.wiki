@@ -199,8 +199,6 @@ options:
                         calculation mathematically, but can speed it up
   --debug               print stack traces for all exceptions
 
-p.
-
 h2. Interpreting your results
 
 PhyloCSF outputs a score, positive if the alignment is likely to represent a conserved coding region, and negative otherwise. This score has a precise theoretical interpretation: it quantifies how much more probable the alignment is under PhyloCSF's model of protein-coding sequence evolution than under the non-coding model. As indicated in the output, this __likelihood ratio__ is expressed in units of "decibans":http://en.wikipedia.org/wiki/Deciban. A score of 10 decibans means the coding model is 10:1 more likely than the non-coding model; 20 decibans, 100:1; 30 decibans, 1000:1; and so on. A score of -20 means the non-coding model is 100:1 more likely, and a score of 0 indicates the two models are equally likely.
