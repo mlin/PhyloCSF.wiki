@@ -59,3 +59,5 @@ ATGCTCGATCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGC
 # The program will pretend U's are T's.
 
 Some other details of the alignment formatting, such as the order of the species and the handling of gaps, depend on whether you are using PhyloCSF to evaluate a given ORF or to search for ORFs within a transcript; we'll elaborate on this shortly.
+
+PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable, but necessary as no two alignment pipelines are the same.
