@@ -40,7 +40,7 @@ The source code is in "OCaml":http://caml.inria.fr/ and compiling it requires an
 
 h2. Preparing alignments
 
-PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable but necessary, as no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseduoobscura__, __D. willistoni__, and __D. virilis__.
+PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable but necessary, as no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseudoobscura__, __D. willistoni__, and __D. virilis__.
 
 h4. tal-AA.fa
 
@@ -103,11 +103,17 @@ bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa
 ALDH2.exon5.fa	decibans	-178.9246
 $
 
-It gets a terrible score...what happened?? This exon has phase 1, i.e. it contains an extra nucleotide preceding the first complete codon. PhyloCSF doesn't know that, though, so it evaluated the whole exon out-of-frame. We could trim the alignment before providing it to PhyloCSF, but more conveniently, we can ask PhyloCSF to try all three reading frames and report the best:
+It gets a terrible score...what happened?? This exon has phase 1, i.e. it contains an extra nucleotide preceding the first complete codon. PhyloCSF doesn't know that, though, so it evaluated the whole exon out-of-frame. We could trim this extra position off the alignment, but more conveniently, we can ask PhyloCSF to try all three reading frames and report the best:
 
 bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa -f3
 ALDH2.exon5.fa	decibans	218.2674	1	111
 $
+
+There are two extra columns to the output, indicating the relative positions within the sequence of the region PhyloCSF is reporting. These positions are *zero-based, inclusive*. In this case, PhyloCSF has figured out that there's an extra nucleotide at the beginning (position zero), so it's reporting the score of the region from the second nucleotide (position one) through the end of the alignment. In this mode, it will always go to the end of the alignment; this will change later.
+
+Now, suppose we don't even know the strand of transcription for this exon, in addition to not knowing the reading frame. We can ask for a six-frame search: 
+
+
 
 h3. Search for the best ORF within a transcript alignment (boundaries, strand and/or reading frame unknown)
 
