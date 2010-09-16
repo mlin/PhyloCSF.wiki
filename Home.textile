@@ -58,13 +58,17 @@ ATGCTGGATCCAACTGGTACATATCGCCGACCAAGGGATACACAGGACACACGCCATAAACGGC---------GCCTGGA
 ATGCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGCGCTGGATCCTACCGGGCAGTAC
 
 Details:
-* The alignment may represent anywhere from two up to all of the available species in one of the phylogenies for which parameters are available. For example, we provide parameters for twelve __Drosophila__ species but the above alignment includes only five.
+* The alignment may represent anywhere from two up to all of the available species in one of the phylogenies for which parameters are available (see below). For example, we provide parameters for twelve __Drosophila__ species but the above alignment includes only five.
 * The reference sequence (first row) must be ungapped, to ensure the reading frame is unambiguous.
 * The order of the rows does not matter, as long as the species name in each header line can be matched up with the leaves of the phylogenetic tree in the parameters. In particular, any available species can be used as the reference sequence, as long as it comes first and is ungapped.
 * Any gapped codons in a non-reference sequence are marginalized out (standard for phylogenetic likelihood calculations)
 * Everything including and after the first | (pipe) in a header line is ignored.
 * The sequences can contain newlines but not any other whitespace.
 * The program will pretend U's are T's.
+
+h3. Available phylogenies
+
+__to be written__
 
 h2. Running PhyloCSF
 
