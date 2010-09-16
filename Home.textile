@@ -35,7 +35,7 @@ The current version was released on 2010-09-07.
 
 The distribution includes the executables for 32-bit Linux, 64-bit Linux, and 32-bit Mac OS X. PGP signatures are also included for each executable (see the README file).
 
-*Source code distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100907 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100907 | "browse":http://github.com/mlin/PhyloCSF/tree/20100825
+*Source code distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100907 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100907 | "browse":http://github.com/mlin/PhyloCSF/tree/20100907
 
 The source code is written in Objective Caml, and compiling it requires a toolchain that's probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the README file for information about dependencies and compilation.
 
