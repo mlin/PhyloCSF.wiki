@@ -30,8 +30,7 @@ h3. Briefly: What the PhyloCSF software does
 
 h2. Obtaining the PhyloCSF software
 
-The current version was released on 2010-08-25. Alternatively, you can browse this GitHub repository to see the bleeding edge.
-
+The current version was released on 2010-08-25.
 *Binary distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100825-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20100825-exe
 
 The distribution includes the executables for 32-bit Linux, 64-bit Linux, and 32-bit Mac OS X. PGP signatures are also included for each executable (see the README file).
@@ -45,6 +44,8 @@ The source code is written in Objective Caml, and compiling it requires a toolch
        alt="Powered by Caml"
        style="border: none;" />
 </a>
+
+You can also browse this GitHub repository to see the bleeding edge.
 
 h2. Preparing alignments
 
@@ -197,8 +198,8 @@ h2. Interpreting your results
 
 PhyloCSF outputs a score, positive if the alignment is likely to represent a conserved coding region, and negative otherwise. This score has a precise theoretical interpretation: it quantifies how much more probable the alignment is under PhyloCSF's model of protein-coding sequence evolution than under the non-coding model. As indicated in the output, this __likelihood ratio__ is expressed in units of "decibans":http://en.wikipedia.org/wiki/Deciban. A score of 10 decibans means the coding model is 10:1 more likely than the non-coding model; 20 decibans, 100:1; 30 decibans, 1000:1; and so on. A score of -20 means the non-coding model is 100:1 more likely, and a score of 0 indicates the two models are equally likely.
 
-This theoretical interpretation is nice to have, at least compared to a purely __ad hoc__ score. However, if the likelihood ratio is, say, 1000:1 (30 decibans), we shouldn't necessarily take those odds with our own money at stake, for it is based on many simplifying assumptions in the underlying models of sequence evolution, which are not fully satisfied in reality. There are also more general caveats, such as:
-* An alignment with a good score could represent an ancestral coding gene that recently "died" and is now a pseudogene in the species of interest.
+This theoretical interpretation is nice to have, at least compared to a purely __ad hoc__ score. However, if the likelihood ratio is, say, 1000:1 (30 decibans), we shouldn't necessarily take those exact odds with our own money at stake, for the underlying models of sequence evolution make many simplifying assumptions that are not fully satisfied in reality. There are also more general caveats, such as:
+* An alignment with a good score could represent an ancestral coding gene that recently "died", and is now a pseudogene in the species of interest.
 * An alignment with a poor score could be protein-coding in the species of interest, but not conserved in the others.
 * The input alignment may not represent an appropriate orthologous region from some or all of the species. For example, a duplicated pseudogene could be aligned to its parent gene, or more generally, a complex orthology/paralogy situation may not be correctly resolved.
 
