@@ -40,7 +40,7 @@ The source code is in "OCaml":http://caml.inria.fr/ and compiling it requires an
 
 h2. Preparing alignments
 
-PhyloCSF expects alignments in Multi-FASTA format. Here's an example, representing the complete ORF of "tal-AA":http://flybase.org/reports/FBgn0259733.html in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseduoobscura__, __D. willistoni__, and __D. virilis__.
+PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable but necessary, as no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of "tal-AA":http://flybase.org/reports/FBgn0259733.html in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseduoobscura__, __D. willistoni__, and __D. virilis__.
 
 pre. >dmel|chr3R:9,639,593-9,639,688|
 ATG------CTGGATCCCACTGGAACATACCGGCGACCACGCGACACGCAGGACTCCCGCCAAAAGAGGCGACAGGACTGCCTGGATCCAACCGGGCAGTAC
@@ -58,6 +58,4 @@ ATGCTCGATCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGC
 # The sequences can contain newlines but not any other whitespace.
 # The program will pretend U's are T's.
 
-Some other details of the alignment formatting, such as the order of the species and the handling of gaps, depend on whether you are using PhyloCSF to evaluate a given ORF or to search for ORFs within a transcript; we'll elaborate on this shortly.
-
-PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable, but necessary as no two alignment pipelines are the same.
+Some other details of the alignment formatting, such as the order of the species and the handling of gaps, depend on whether you're using PhyloCSF to evaluate a given ORF or to search for ORFs within a transcript; we'll elaborate on this shortly.
