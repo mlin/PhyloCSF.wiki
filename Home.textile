@@ -42,7 +42,7 @@ The source code is in "OCaml":http://caml.inria.fr/ and compiling it requires an
 
 h2. Preparing alignments
 
-PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable but necessary, as no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseudoobscura__, __D. willistoni__, and __D. virilis__.
+PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. We are studying ways to streamline this, but unfortunately no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseudoobscura__, __D. willistoni__, and __D. virilis__.
 
 h4. tal-AA.fa
 
@@ -69,6 +69,8 @@ Details:
 h3. Available phylogenies
 
 "29mammals":http://mlin.github.com/PhyloCSF/29mammals.nh.png "12flies":http://mlin.github.com/PhyloCSF/12flies.nh.png
+
+Regrettably, we do not yet have a publicly available version of the algorithms for training the PhyloCSF parameters on different phylogenies. We are studying the best ways to tease this apart from our internal pipelines.
 
 h2. Running PhyloCSF
 
