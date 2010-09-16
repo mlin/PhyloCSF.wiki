@@ -135,6 +135,38 @@ For this example, I downloaded the complete mRNA of mouse __Aldh2__ ("NM_009656.
 
 __much more coming__
 
+h3. Command-line options
+
+bc.. $ MacOSX.i386/PhyloCSF --help
+usage: PhyloCSF.native /path/to/parameters [file1 file2 ...]
+input will be read from stdin if no filenames are given.
+
+options:
+
+  -h, --help            show this help message and exit
+  --files               input list(s) of alignment filenames instead of
+                        individual alignment(s)
+  --strategy=mle|fixed  parameter optimization strategy (default mle)
+  -f1|3|6, --frames=1|3|6
+                        how many reading frames to search (default 1)
+  --orf=AsIs|ATGStop|StopStop|StopStop3
+                        search for ORFs (default AsIs)
+  --minCodons=INT       minimum ORF length for searching over ORFs (default 25
+                        codons)
+  --dna                 include DNA sequence in output, the part of the
+                        reference (first) sequence whose score is reported
+  --aa                  include amino acid translation in output
+  --removeRefGaps       automatically remove any alignment columns that are
+                        gapped in the reference sequence (nucleotide columns
+                        are removed individually; be careful about reading
+                        frame). By default, it is an error for the reference
+                        sequence to contain gaps
+  --allowRefGaps        allow the reference sequence contain gaps (each group
+                        of three nucleotide columns in the consensus alignment
+                        is treated as a codon site; be careful about reading
+                        frame)
+  --debug               print stack traces for all exceptions
+
 h2. Interpreting your results
 
 PhyloCSF outputs a score, positive if the alignment is likely to represent a conserved coding region, and negative otherwise. This score has a precise theoretical interpretation: it quantifies how much more probable the alignment is under PhyloCSF's model of protein-coding sequence evolution than under the non-coding model. As indicated in the output, this __likelihood ratio__ is expressed in units of "decibans":http://en.wikipedia.org/wiki/Deciban. A score of 10 decibans means the coding model is 10:1 more likely than the non-coding model; 20 decibans, 100:1; 30 decibans, 1000:1; and so on. A score of -20 means the non-coding model is 100:1 more likely, and a score of 0 indicates the two models are equally likely.
