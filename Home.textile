@@ -55,13 +55,14 @@ ATGCTGGATCCAACTGGTACATATCGCCGACCAAGGGATACACAGGACACACGCCATAAACGGC---------GCCTGGA
 >dvir
 ATGCTGGATCCAACGGGCACCTATCGGCGGCCGCGTGAGTCGCGTGACACGCGCCACAAGCAGCGGCAGCTGGCGCTGGATCCTACCGGGCAGTAC
 
-# The alignment may represent anywhere from two up to all of the available species in one of the phylogenies for which parameters are available. For example, we include parameters for twelve __Drosophila__ species but our alignment includes only five.
-# The species names in each header must match those from the phylogenetic tree in the parameters.
-# Everything including and after the first | (pipe) in a header is ignored.
-# The sequences can contain newlines but not any other whitespace.
-# The program will pretend U's are T's.
-
-Some other details of the alignment formatting, such as the order of the species and the handling of gaps, depend on whether you're using PhyloCSF to evaluate a given ORF or to search for ORFs within a transcript; we'll elaborate on this shortly.
+Details:
+* The alignment may represent anywhere from two up to all of the available species in one of the phylogenies for which parameters are available. For example, we include parameters for twelve __Drosophila__ species but our alignment includes only five.
+* The reference sequence (first row) must be ungapped, to ensure the reading frame is unambiguous.
+* The order of the rows does not matter, as long as the species name in each header line can be matched up with the leaves of the phylogenetic tree in the parameters. In particular, any available species can be used as the reference sequence, as long as it comes first and is ungapped.
+* Any gapped codons in a non-reference sequence are marginalized out (standard for phylogenetic likelihood calculations)
+* Everything including and after the first | (pipe) in a header line is ignored.
+* The sequences can contain newlines but not any other whitespace.
+* The program will pretend U's are T's.
 
 h2. Running PhyloCSF
 
@@ -74,10 +75,6 @@ tal-AA.fa	decibans	302.2712
 $ 
 
 After thinking for a few seconds, PhyloCSF reports that its model of protein-coding sequence evolution is strongly preferred over its non-coding model -- by exactly 302.2712 "decibans":http://en.wikipedia.org/wiki/Deciban.
-
-When PhyloCSF is run this way, it does not treat any alignment row as a special "reference sequence". The rows can come in any order, as long as the species names can be matched up with leaves in the phylogenetic tree. Every three characters in each sequence is treated as an individual codon, even if they include gaps (in which case, the codon will be marginalized out in the likelihood calculations).
-
-Despite this, you probably do consider one of the rows to be a special "reference" sequence, and you probably want to prepare the alignment so that this reference sequence is ungapped, to avoid reading frame mistakes. In principle however, by formatting the alignment properly, you could ask PhyloCSF to include in its calculations sites that are deleted in your reference sequence.
 
 h3. Search for the best ORF
 
