@@ -40,7 +40,7 @@ The source code is in "OCaml":http://caml.inria.fr/ and compiling it requires an
 
 h2. Preparing alignments
 
-PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable but necessary, as no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of "tal-AA":http://flybase.org/reports/FBgn0259733.html in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseduoobscura__, __D. willistoni__, and __D. virilis__.
+PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use. This is regrettable but necessary, as no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseduoobscura__, __D. willistoni__, and __D. virilis__.
 
 h4. tal-AA.fa
 
@@ -80,11 +80,40 @@ The first command line parameter tells PhyloCSF where to find the parameters it 
 
 h3. Evaluate an individual exon (boundaries known, strand and/or reading frame unknown)
 
+Here's a six-way alignment of the fifth coding exon of __ALDH2__, a highly conserved mammalian gene.
+
+*ALDH2.exon5.fa*
+
+pre. >Human
+GTATTATGCCGGCTGGGCTGATAAGTACCACGGGAAAACCATCCCCATTGACGGAGACTTCTTCAGCTACACACGCCATGAACCTGTGGGGGTGTGCGGGCAGATCATTCCG
+>Mouse
+CTATTACGCTGGCTGGGCTGACAAGTACCATGGGAAAACCATTCCCATCGACGGCGACTTCTTCAGCTATACCCGCCATGAGCCTGTGGGCGTGTGTGGACAGATCATTCCG
+>Rat
+CTATTATGCTGGCTGGGCTGACAAGTACCACGGGAAAACCATTCCCATCGATGGCGACTTCTTCAGCTACACCCGCCACGAGCCTGTGGGCGTGTGTGGACAGATCATTCCG
+>Cow
+TTACTATGCCGGCTGGGCTGACAAATACCATGGGAAAACCATTCCCATTGACGGGGACTACTTCAGCTACACCCGCCATGAACCTGTGGGAGTGTGTGGGCAGATCATCCCA
+>Horse
+TTATTATGCTGGCTGGGCCGATAAGTACCATGGGAAAACCATTCCCATCGATGGGGACTTCTTCAGCTACACCCGCCATGAACCTGTGGGGGTGTGTGGGCAGATCATTCCG
+>Dog
+TTACTATGCTGGCTGGGCTGATAAGTACCATGGGAAAACCATTCCTATCGATGGGGACTTTTTCAGTTATACCCGCCATGAACCTGTCGGGGTGTGCGGGCAGATCATTCCA
+
+If we try to run this like the last example:
+
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa
+ALDH2.exon5.fa	decibans	-178.9246
+$
+
+It gets a terrible score...what happened?? This exon has phase 1, i.e. it contains an extra nucleotide preceding the first complete codon. PhyloCSF doesn't know that, though, so it evaluated the whole exon out-of-frame. We could trim the alignment before providing it to PhyloCSF, but more conveniently, we can ask PhyloCSF to try all three reading frames and report the best:
+
+bc. $ MacOSX.i386/PhyloCSF PhyloCSF_Parameters/29mammals ALDH2.exon5.fa
+ALDH2.exon5.fa	decibans	218.2674	1	111
+$
+
 h3. Search for the best ORF within a transcript alignment (boundaries, strand and/or reading frame unknown)
 
 h2. Interpreting your results
 
-*Please do __not__ state that anything "is" or "is not" protein-coding based solely on PhyloCSF.* PhyloCSF provides *one* line of evidence either for or against the hypothesis that the input alignment represents a coding region, with numerous caveats attached. Some of these caveats include:
+*Please do __not__ claim that anything "is" or "is not" protein-coding based solely on PhyloCSF.* PhyloCSF provides *one* line of evidence either for or against the hypothesis that the input alignment represents a coding region, with numerous caveats attached. Some of these caveats include:
 # An alignment with a good score could represent an ancestral coding gene that recently "died" and is now a pseudogene in the species of interest.
 # An alignment with a poor score could be protein-coding in the species of interest, but not conserved in the others.
 # The input alignment may not represent the correct orthologous region from some or all of the species.
