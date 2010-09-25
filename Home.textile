@@ -49,7 +49,9 @@ You can also browse this GitHub repository to see the bleeding edge. We keep a [
 
 h2. Preparing alignments
 
-PhyloCSF leaves it entirely up to you to extract and align the orthologous loci from the genomes you wish to use; we are considering ways to streamline this, but unfortunately no two alignment pipelines are the same. The input alignments should be in Multi-FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseudoobscura__, __D. willistoni__, and __D. virilis__.
+PhyloCSF leaves it up to you to extract and align the orthologous loci from the genomes you wish to use. [[Galaxy|http://main.g2.bx.psu.edu/]] and [[PHAST|http://compgen.bscb.cornell.edu/phast/]] both have some tools that can help you extract and "stitch" blocks from MAF whole-genome multiple alignments. Alternatively, you might cook up your own alignments of mRNA sequences from different species (see the _Aldh2_ example below).
+
+The input alignments for PhyloCSF need to be in FASTA format. Here's an example, representing the complete ORF of __"tal-AA":http://flybase.org/reports/FBgn0259733.html__ in __Drosophila melanogaster__, aligned with the orthologous regions from __D. ananassae__, __D. pseudoobscura__, __D. willistoni__, and __D. virilis__.
 
 @PhyloCSF_Examples/tal-AA.fa@
 
