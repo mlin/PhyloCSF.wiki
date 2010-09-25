@@ -45,7 +45,7 @@ The distribution includes the executables for 32-bit Linux, 64-bit Linux, and 32
 The source code is written in Objective Caml, and compiling it requires a toolchain that's probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the README file for information about dependencies and compilation.
 
 
-You can also browse this GitHub repository to see the bleeding edge.
+You can also browse this GitHub repository to see the bleeding edge. We keep a [[WishList]] of planned or (mostly) wished-for future improvements.
 
 h2. Preparing alignments
 
