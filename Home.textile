@@ -161,9 +161,13 @@ $
 
 Note that the score improved by excluding the UTRs, there are no stop codons in the protein translation, and in fact PhyloCSF found the "Aldh2 protein sequence":http://www.ncbi.nlm.nih.gov/protein/6753036 exactly. 
 
-__TODO: figure illustrating different settings for --orf__
-
 Furthermore, if we didn't even known the strand of transcription for the alignment, we could use @--frames=6@.
+
+There are several possible settings for the @--orf@ option, which enumerate possible ORFs in slightly different ways. The following schematic illustrates these settings, where the red bars indicate stop codons and the green bars indicate start codons in the reference sequence:
+
+[[http://mlin.github.com/PhyloCSF/orf_mode_fig.640.png]]
+
+This assumes that all the illustrated regions are above a minimum length, which can be specified with the @--minCodons@ option. Also, it shows the ORFs only for one reading frame; it's usually desirable to use an ORF search in three or six frames, in which case PhyloCSF will apply the requested strategy to each of the reading frames.
 
 h3. Command-line options
 
