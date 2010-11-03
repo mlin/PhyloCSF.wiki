@@ -81,6 +81,8 @@ h3. Available phylogenies
 
 Regrettably, we do not yet have a publicly available version of the algorithms for training the PhyloCSF parameters on different phylogenies. We are considering the best ways to separate this from our internal pipelines.
 
+Although your alignments may provide any subset of the species in these phylogenies, some subsets are more useful than others. For example, providing only human/chimp alignments will not lead to informative results. In fact, it is possible for vacuous or nearly-vacuous alignments (representing a reference sequence, but no appropriate informant species) to get a reasonably high score based solely on sequence composition of the reference sequence. (This arises from the generative nature of PhyloCSF's underlying phylogenetic models.) Typically, with informative alignments, the substitution evidence is far stronger than the compositional biases; but in a vacuous alignment there is nothing else to go on. Therefore, it is generally advisable to provide PhyloCSF only with well-populated alignments that are likely to yield informative results about the patterns of codon substitution therein.
+
 h2. Running PhyloCSF
 
 h3. Evaluate a complete ORF (boundaries, strand and reading frame known)
@@ -217,6 +219,8 @@ This theoretical interpretation is nice to have, at least compared to a purely _
 *Therefore: please do not claim that anything "is" or "is not" protein-coding based solely on PhyloCSF.* PhyloCSF provides *one* line of evidence either for or against the hypothesis that the input alignment represents a coding region, by examining evolutionary signatures. If you wish to make strong statements about whether you have found coding or non-coding regions, you should complement PhyloCSF with additional lines of evidence, such as homology searches to known protein sequence databases (e.g. BLASTX on nr or HMMER on Pfam). 
 
 It can also be helpful to compare the scores of novel regions with positive and negative control sets, e.g. cross-species alignments of orthologous mRNAs of known genes (positive) and long non-coding RNAs or even random non-coding regions (negative), generated using the same alignment pipeline.
+
+Lastly, it is always, always, always a good idea to manually inspect at least some of the alignments for which PhyloCSF reports an interesting score, to ensure you are finding the types of examples you want.
 
 h2. When things go wrong
 
