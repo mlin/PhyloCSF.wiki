@@ -148,17 +148,17 @@ For this example, we downloaded the complete mRNA of mouse __Aldh2__ ("NM_009656
 First, let's see what happens if we run this more or less as in the preceding section, trying the complete alignment in three frames:
 
 bc. $ ./PhyloCSF 29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --frames=3 --removeRefGaps --aa
-PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	1910.4972	1	2206	FSSPPYLHRCEP*APATLLGAHTTLARLSQGSANSISDLALGA...
+PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	1910.4972	1	2206	FSSPPYLHRCEP*APATLLGAHT...
 $
 
-We added two options to run it like this, @--removeRefGaps@ to automatically remove alignment columns that are gapped in the reference (mouse) sequence, and @--aa@, which outputs the amino acid translation of the reported region (in the reference sequence).
+We added two options to run it like this, @--removeRefGaps@ to automatically remove alignment columns that are gapped in the reference (mouse) sequence, and @--aa@, which outputs the amino acid translation of the reported region (in the reference sequence). The translation has been truncated here as it is quite lengthy.
 
 Note that although the alignment gets a high score overall, it contains some stop codons (the asterisks in the translation). This is because the mRNA includes UTRs. It doesn't make a great deal of sense to include them in the analysis; if the UTRs were very lengthy, they could wash out the ORF and even lead to a negative overall score.
 
 We can ask PhyloCSF to examine all start-to-stop ORFs __within__ the transcript, and report the best:
 
 bc. $ ./PhyloCSF 29mammals PhyloCSF_Examples/Aldh2.mRNA.fa --orf=ATGStop --frames=3 --removeRefGaps --aa
-PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	2013.9264	343	1899	MLRAALTTVRRGPRLSRLLSAAATSAVPAPNHQPEVFCNQIFI...
+PhyloCSF_Examples/Aldh2.mRNA.fa	decibans	2013.9264	343	1899	MLRAALTTVRRGPRLSRLLSAAA...
 $
 
 Note that the score improved by excluding the UTRs, there are no stop codons in the protein translation, and in fact PhyloCSF found the "Aldh2 protein sequence":http://www.ncbi.nlm.nih.gov/protein/6753036 exactly. 
