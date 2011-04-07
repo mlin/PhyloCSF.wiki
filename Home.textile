@@ -12,6 +12,8 @@ The mathematical details of the method, and benchmarks comparing it to other app
 
 * Lin MF, Jungreis I and Kellis M (2010). PhyloCSF: a comparative genomics method to distinguish protein-coding and non-coding regions. Available from Nature Precedings <"http://hdl.handle.net/10101/npre.2010.4784.1":http://hdl.handle.net/10101/npre.2010.4784.1>
 
+[[http://www.iitr.ac.in/departments/AH/uploads/Image/new.gif]] An expanded version of this manuscript is to appear in the proceedings of ISMB/ECCB 2011.
+
 The following papers also provide relevant background and/or illustrate potential applications.
 
 * Lin MF, Carlson JW, Crosby MA, Matthews BA, et al. (2007). Revisiting the protein-coding gene catalog of Drosophila melanogaster using twelve fly genomes. "Genome Research 17:1823-1836":http://www.genome.org/cgi/content/abstract/gr.6679507v1
