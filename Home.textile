@@ -34,7 +34,7 @@ The current version was released on 2010-09-16.
 
 *Binary distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100916-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20100916-exe
 
-The distribution includes the executables for 32-bit Linux, 64-bit Linux, and 32-bit Mac OS X. PGP signatures are also included for each executable (see the README file).
+The distribution includes the executables for 32-bit Linux, 64-bit Linux, and 32-bit Mac OS X. PGP signatures are also included for each executable (see the README file). To run the Linux executables, please make sure you have installed the "GNU Scientific Library":http://www.gnu.org/software/gsl/.
 
 *Source code distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20100916 | "zip":http://github.com/mlin/PhyloCSF/zipball/20100916 | "browse":http://github.com/mlin/PhyloCSF/tree/20100916
 <a href="http://caml.inria.fr/">
