@@ -10,7 +10,7 @@ PhyloCSF is a method to determine whether a multi-species nucleotide sequence al
 
 The mathematical details of the method, and benchmarks comparing it to other approaches, are described in: 
 
-* Lin MF, Jungreis I and Kellis M (2011). PhyloCSF: a comparative genomics method to distinguish protein-coding and non-coding regions. "Bioinformatics 27:i275-i282":http://bioinformatics.oxfordjournals.org/content/27/13/i275.abstract (ISMB/ECCB 2011)
+* Lin MF, Jungreis I, and Kellis M (2011). PhyloCSF: a comparative genomics method to distinguish protein-coding and non-coding regions. "Bioinformatics 27:i275-i282":http://bioinformatics.oxfordjournals.org/content/27/13/i275.abstract (ISMB/ECCB 2011)
 
 The following papers also provide relevant background and/or illustrate potential applications.
 
