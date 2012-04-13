@@ -77,7 +77,7 @@ Details:
 
 h3. Available phylogenies
 
-"29mammals":http://mlin.github.com/PhyloCSF/29mammals.nh.png "12flies":http://mlin.github.com/PhyloCSF/12flies.nh.png "20flies":http://people.csail.mit.edu/iljungr/PhyloCSF/20flies.nh.png
+"29mammals":http://mlin.github.com/PhyloCSF/29mammals.nh.png "12flies":http://mlin.github.com/PhyloCSF/12flies.nh.png "20flies":http://mlin.github.com/PhyloCSF/20flies.nh.png
 
 Regrettably, we do not yet have a publicly available version of the algorithms for training the PhyloCSF parameters on different phylogenies. We are considering the best ways to separate this from our internal pipelines.
 
