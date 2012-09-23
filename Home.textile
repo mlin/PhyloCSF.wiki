@@ -34,7 +34,9 @@ h2. Obtaining the PhyloCSF software
 
 The distribution includes the executables for 32- and 64-bit Linux. PGP signatures are also included for each executable (see the README file).
 
-*Source code distribution:* @$ git clone https://github.com/mlin/PhyloCSF.git@
+*Source code distribution:* @$ git clone https://github.com/mlin/PhyloCSF.git && cd PhyloCSF && git checkout 20120505@
+
+(You may omit the @git checkout@ command to stay on the very latest code.)
 
 <a href="http://caml.inria.fr/">
   <img src="http://caml.inria.fr//pub/logos/caml-powered.80x30.gif"
@@ -43,7 +45,7 @@ The distribution includes the executables for 32- and 64-bit Linux. PGP signatur
 </a>
 The source code is written in OCaml, and compiling it requires a toolchain that's probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the "README":https://github.com/mlin/PhyloCSF/blob/master/README file for information about dependencies and compilation. The code is known to build on Linux and Mac OS X.
 
-You can also "browse":https://github.com/mlin/PhyloCSF the code here on GitHub. Note: GitHub's zipball/tarball feature unfortunately won't produce a working package because we use git submodules; to build from source code, you must @$ git clone https://github.com/mlin/PhyloCSF.git@
+You can also "browse":https://github.com/mlin/PhyloCSF the code here on GitHub. Note: GitHub's zipball/tarball feature unfortunately won't produce a working package because we use git submodules; to build from source code, you must @$ git clone@ the repo as shown above.
 
 We keep a [[WishList]] of planned or (mostly) wished-for future improvements.
 
