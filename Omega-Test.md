@@ -17,4 +17,12 @@ The score is still reported as a likelihood ratio in units of decibans. In this 
 
 # Providing a new phylogeny
 
-To use the Omega Test with a new phylogeny
+To use the Omega Test with a phylogeny not supported by PhyloCSF, you have to provide a phylogenetic tree (with branch lengths) relating the species under analysis, and place it in the `PhyloCSF_Parameters` directory in Newick format. As an example, this is the content of `12flies.nh` from the PhyloCSF distribution:
+
+```
+((((((dmel:0.061361,(dsim:0.054894,dsec:0.031243):0.031837):0.063495,(dyak:0.111338,dere:0.100461):0.039892):0.357431,dana:0.581114):0.243592,(dpse:0.033045,dper:0.036095):0.495254):0.224541,dwil:0.801425):0.249420,((dvir:0.301255,dmoj:0.453117):0.141069,dgri:0.434875):0.249455);
+```
+
+When you tell PhyloCSF to use the `12flies` phylogeny on the command line, it looks for `12flies.nh` in the `PhyloCSF_Parameters` directory. (If not using `--strategy omega`, it also looks for files containing the ECM parameters.) The name of your Newick tree file thus determines how you tell PhyloCSF to use that phylogeny. The names of the species in the Newick tree must be consistent with the alignments you intend to provide. All other details of formatting the alignments are identical to the normal PhyloCSF mode (see the [main page](https://github.com/mlin/PhyloCSF/wiki)).
+
+The topology and/or branch lengths in the phylogenetic tree can be based on a modest sample of codon sites using standard packages like PAML, PHAST, HyPhy, or MrBayes. They should technically be in units of "codon substitutions per codon site", but in practice it is mainly necessary that the branch lengths just be accurate in proportion (i.e. relative to each other).
