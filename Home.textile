@@ -20,7 +20,7 @@ The following papers also provide relevant background and/or illustrate potentia
 
 * Guttman M, Garber M, Levin JZ, Donaghey J, et al. (2010). Ab initio reconstruction of cell type-specific transcriptomes in mouse reveals the conserved multi-exonic structure of lincRNAs. "Nat Biotech 28: 503-510":http://www.nature.com/nbt/journal/v28/n5/abs/nbt.1633.html
 
-The remainder of this document discusses how to obtain and use the publicly available implementation of PhyloCSF.
+The remainder of this document discusses how to obtain and use the publicly available implementation of PhyloCSF. We keep a [[WishList]] of planned or (mostly) wished-for future improvements.
 
 h3. Briefly: What the PhyloCSF software does
 
@@ -30,24 +30,29 @@ h3. Briefly: What the PhyloCSF software does
 
 h2. Obtaining the PhyloCSF software
 
-*Binary distribution:* "tgz":http://github.com/mlin/PhyloCSF/tarball/20121028-exe | "zip":http://github.com/mlin/PhyloCSF/zipball/20121028-exe (2012-10-28)
+h4. 1. Install the OCaml package manager OPAM
 
-The distribution includes the executables for 32- and 64-bit Linux. PGP signatures are also included for each executable (see the README file).
+"OPAM Quick Install Instructions":http://opam.ocamlpro.com/doc/Quick_Install.html
 
-*Source code distribution:* @$ git clone https://github.com/mlin/PhyloCSF.git && cd PhyloCSF && git checkout 20121028@
+This will install a minimal OCaml toolchain (if not already present on your system) and the OPAM package manager. Once it's installed, initialize the installation by running @opam init@ and then @eval $(opam config env)@.
 
-(You may omit the @git checkout@ command to stay on the very latest code.)
+h4. 2. Install dependencies using OPAM
 
-<a href="http://caml.inria.fr/">
-  <img src="http://caml.inria.fr//pub/logos/caml-powered.80x30.gif"
-       alt="Powered by Caml"
-       style="border: none;" />
-</a>
-The source code is written in OCaml, and compiling it requires a toolchain that's probably not already present on your system. If you don't already use OCaml, we'd recommend you download the binaries. See the "README":https://github.com/mlin/PhyloCSF/blob/master/README file for information about dependencies and compilation. The code is known to build on Linux and Mac OS X.
+bc. opam install batteries ocaml+twt gsl
 
-You can also "browse":https://github.com/mlin/PhyloCSF the code here on GitHub. Note: GitHub's zipball/tarball feature unfortunately won't produce a working package because we use git submodules; to build from source code, you must @$ git clone@ the repo as shown above.
+The gsl package may require you to separately install the "GNU Scientific Library":http://www.gnu.org/software/gsl/ (GSL). On Debian/Ubuntu systems GSL is available in the @libgsl0-dev@ package, and on Mac OS X, @gsl@ is available in both Homebrew and MacPorts.
 
-We keep a [[WishList]] of planned or (mostly) wished-for future improvements.
+h4. 3. Download and compile PhyloCSF
+
+bc. git clone git://github.com/mlin/PhyloCSF.git
+cd PhyloCSF
+make
+
+Once the software compiles successfully, you can then run @./PhyloCSF@ as in the examples shown below.
+
+PhyloCSF should be usable in this way by anyone on the machine/cluster with @rx@ permissions; they don't have to set up OPAM or anything else. PhyloCSF can be started from any working directory.
+
+If you want to "install" PhyloCSF somewhere, you must transplant @./PhyloCSF@, @./PhyloCSF.ARCH@ (where e.g. @ARCH=Linux.x86_64@), and the @./PhyloCSF_Parameters@ directory to the desired location.
 
 h2. Preparing alignments
 
@@ -91,8 +96,7 @@ h3. Evaluate a complete ORF (boundaries, strand and reading frame known)
 
 Suppose we have the alignment of a complete open reading frame, beginning at the start codon and ending immediately before the stop codon. This is the type of input one would typically provide to "PAML":http://abacus.gene.ucl.ac.uk/software/paml.html. The above tal-AA.fa is such an example, and it's included in the the distribution. Assuming we start in the main directory of the distribution, here's how we'd run PhyloCSF on it:
 
-bc. $ chmod +x PhyloCSF # if necessary
-$ ./PhyloCSF 12flies PhyloCSF_Examples/tal-AA.fa
+bc. $ ./PhyloCSF 12flies PhyloCSF_Examples/tal-AA.fa
 PhyloCSF_Examples/tal-AA.fa	decibans	297.6235
 $ 
 
