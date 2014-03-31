@@ -4,4 +4,6 @@
 * Option to automatically create sub-model for only the species present in each alignment
 * Priors on alignment coverage
 * BayesFactor strategy
-* Training algo's
+* Docker image
+* Library with C ABI
+* Version for HyPhy batch language
