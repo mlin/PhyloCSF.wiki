@@ -40,7 +40,7 @@ h4. 2. Install dependencies using OPAM
 
 bc. opam install batteries ocaml+twt gsl
 
-The gsl package may require you to separately install the "GNU Scientific Library":http://www.gnu.org/software/gsl/ (GSL). On Debian/Ubuntu systems GSL is available in the @libgsl0-dev@ package, and on Mac OS X, @gsl@ is available in both Homebrew and MacPorts.
+To successfully install the @gsl@ package, which provides OCaml bindings to the "GNU Scientific Library":http://www.gnu.org/software/gsl/ (GSL), you may also need to install GSL itself, if it's not already available on your system. On Debian/Ubuntu systems GSL is available in the @libgsl0-dev@ package, and on Mac OS X, @gsl@ is available in both Homebrew and MacPorts. Once GSL is installed, it's still necessary to install the OCaml bindings using @opam@, as shown above.
 
 h4. 3. Download and compile PhyloCSF
 
