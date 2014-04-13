@@ -54,6 +54,10 @@ PhyloCSF should be usable in this way by anyone on the machine/cluster with @rx@
 
 If you want to "install" PhyloCSF somewhere, you must transplant @./PhyloCSF@, @./PhyloCSF.ARCH@ (where e.g. @ARCH=Linux.x86_64@), and the @./PhyloCSF_Parameters@ directory to the desired location.
 
+h4. 4. (optional) Run tests
+
+PhyloCSF includes some unit tests which verify reproduction of the examples shown below, among others. To run them, additionally @opam install ounit should@ and @make test@.
+
 h2. Preparing alignments
 
 PhyloCSF leaves it up to you to extract and align the orthologous loci from the genomes you wish to use. [[Galaxy|http://main.g2.bx.psu.edu/]] and [[PHAST|http://compgen.bscb.cornell.edu/phast/]] both have some tools that can help you extract and "stitch" blocks from MAF whole-genome multiple alignments. Alternatively, you might cook up your own alignments of mRNA sequences from different species (see the _Aldh2_ example below).
