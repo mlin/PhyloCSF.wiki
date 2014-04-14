@@ -258,4 +258,10 @@ h2. Parallelization
 
 If you have many alignments to process, the best approach for multi-core parallelism is to run separate PhyloCSF processes on shards of the alignment set, by combining the batch techniques above with "GNU Parallel":http://www.gnu.org/software/parallel/ or similar.
 
-If you want the answer for one alignment ASAP, PhyloCSF can parallelize the search over different reading frames and ORFs by "forking":http://en.wikipedia.org/wiki/Fork_(system_call) child processes to analyze each candidate region. As a corollary, this is only useful in conjunction with @--frames@ and/or @--orf@. To enable this parallel mode, first @opam install forkwork@, then recompile PhyloCSF with @make FORKWORK=1@. Finally, run PhyloCSF with @-p <# cores>@ on the command line.
+If you want the answer for one alignment ASAP, PhyloCSF can parallelize the search over different reading frames and ORFs by "forking":http://en.wikipedia.org/wiki/Fork_(system_call) child processes to analyze each candidate region. As a corollary, this is only useful in conjunction with @--frames@ and/or @--orf@ on the command line. To enable this parallel mode:
+
+# @opam install forkwork@
+# Recompile PhyloCSF with @make FORKWORK=1@
+# Run PhyloCSF with @-p <# cores>@ on the command line.
+
+The test suite can also be parallelized with @make FORKWORK=1 test@.
