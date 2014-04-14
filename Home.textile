@@ -56,7 +56,7 @@ If you want to "install" PhyloCSF somewhere, you must transplant @./PhyloCSF@, @
 
 h4. 4. (optional) Run tests
 
-To run PhyloCSF's tests, first additionally @opam install ounit should@. You can then @make test@ to run the full suite, which can take 15-30 minutes, or @SKIP_SLOW=1 make test@ to run a 1-2 minute subset. The tests also run on "Travis CI":https://travis-ci.org/mlin/PhyloCSF/branches: !https://travis-ci.org/mlin/PhyloCSF.svg?branch=master!:https://travis-ci.org/mlin/PhyloCSF/branches
+To run PhyloCSF's tests, first additionally @opam install ounit should@. Then @make test@ to run the full suite, which can take 15-30 minutes, or @SKIP_SLOW=1 make test@ to run a 1-2 minute subset. The tests also run on "Travis CI":https://travis-ci.org/mlin/PhyloCSF/branches: !https://travis-ci.org/mlin/PhyloCSF.svg?branch=master!:https://travis-ci.org/mlin/PhyloCSF/branches
 
 h2. Preparing alignments
 
@@ -243,10 +243,6 @@ It can also be helpful to compare the scores of novel regions with positive and 
 
 Lastly, it is always, always, always a good idea to manually inspect at least some of the alignments for which PhyloCSF reports an interesting score, to ensure you are finding the types of examples you want.
 
-h2. When things go wrong
-
-__to be written__
-
 h2. Batch processing of many alignments
 
 There are a few ways to use PhyloCSF to process a batch of alignments.
@@ -257,3 +253,9 @@ There are a few ways to use PhyloCSF to process a batch of alignments.
 # If you use the @--files@ option but do not supply any filenames on the command line, PhyloCSF will expect a list of alignment filenames piped through standard input, again one filename per line. In this mode PhyloCSF can be used on-line by a driver script: it reads an alignment filename from standard in, inputs and processes the alignment, reports the results (on standard output), and then input the next filename. 
 
 PhyloCSF will stop everything if it encounters a basic problem with the way an alignment is formatted (file not found, unknown species, invalid characters, etc.), as this suggests you need to make adjustments to your pipeline. For other errors, such as numerical convergence problems or no ORFs found in ORF search mode, PhyloCSF will report the problem but still continue on to the next alignment.
+
+h2. Parallelization
+
+If you have many alignments to process, the best approach for multi-core parallelism is to run separate PhyloCSF processes on shards of the alignment set, by combining the batch techniques above with "GNU Parallel":http://www.gnu.org/software/parallel/ or similar.
+
+If you want the answer for one alignment ASAP, PhyloCSF can parallelize the search over different reading frames and ORFs by "forking":http://en.wikipedia.org/wiki/Fork_(system_call) child processes to analyze each candidate region. As a corollary, this is only useful in conjunction with @--frames@ and/or @--orf@. To enable this parallel mode, first @opam install forkwork@, then recompile PhyloCSF with @make FORKWORK=1@. Finally, run PhyloCSF with @-p <# cores>@ on the command line.
