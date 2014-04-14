@@ -56,7 +56,9 @@ If you want to "install" PhyloCSF somewhere, you must transplant @./PhyloCSF@, @
 
 h4. 4. (optional) Run tests
 
-PhyloCSF includes some tests which verify reproduction of the examples shown below, among other unit tests. To run them, additionally @opam install ounit should@ and @make test@. The tests can take 15-30 minutes, depending on your CPU. They also run on "Travis CI":https://travis-ci.org/mlin/PhyloCSF: !https://travis-ci.org/mlin/PhyloCSF.svg?branch=master!:https://travis-ci.org/mlin/PhyloCSF
+To run PhyloCSF's test suite, additionally @opam install ounit should@ and @make test@. This can take 15-30 minutes. To run an abbreviated 1-2 minute test suite, @SKIP_SLOW=1 make test@.
+
+The tests also run on "Travis CI":https://travis-ci.org/mlin/PhyloCSF/branches: !https://travis-ci.org/mlin/PhyloCSF.svg?branch=master!:https://travis-ci.org/mlin/PhyloCSF/branches
 
 h2. Preparing alignments
 
