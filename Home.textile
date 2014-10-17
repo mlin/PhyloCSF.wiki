@@ -30,8 +30,7 @@ h3. Briefly: What the PhyloCSF software does
 
 h3. PhyloCSF browser tracks
 
-As an alternative to installing and running the PhyloCSF software as described below, PhyloCSF results
-for selected phylogenies may be viewed in the "UCSC Genome Browser":http://genome.ucsc.edu/cgi-bin/hgTracks by copying the URL "http://www.broadinstitute.org/compbio1/PhyloCSFtracks/trackHub/hub.txt" into the "My Hubs" tab under "track hubs", or in the BioDalliance browser by adding that track hub on the "GENCODE":http://www.gencodegenes.org/human_biodalliance.html web site. Detailed explanation of the tracks can be found "here":http://www.broadinstitute.org/compbio1/PhyloCSFtracks/trackHub/hub.DOC.html.
+As an alternative to installing and running the PhyloCSF software, PhyloCSF scores for selected phylogenies may be viewed in the "UCSC Genome Browser":http://genome.ucsc.edu/cgi-bin/hgTracks by copying the URL "http://www.broadinstitute.org/compbio1/PhyloCSFtracks/trackHub/hub.txt" into the "My Hubs" tab under "track hubs", or in the BioDalliance browser by adding that track hub on the "GENCODE":http://www.gencodegenes.org/human_biodalliance.html web site. Detailed explanation of the tracks can be found "here":http://www.broadinstitute.org/compbio1/PhyloCSFtracks/trackHub/hub.DOC.html.
 
 [[http://mlin.github.io/PhyloCSF/BrowserTracks.png]]
 
