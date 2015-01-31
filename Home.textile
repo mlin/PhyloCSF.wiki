@@ -37,6 +37,8 @@ As an alternative to installing and running the PhyloCSF software, PhyloCSF scor
 
 h2. Obtaining the PhyloCSF software
 
+PhyloCSF works on Linux and Mac OS X. If you like to work with "Docker":https://www.docker.com/, Dockerfiles are available ("basic":https://gist.github.com/mlin/31c0a7623f99d3bf3222, "advanced":https://gist.github.com/mlin/5ea4ca5d2a2a198e5659). Otherwise, follow these steps:
+
 h4. 1. Install the OCaml package manager OPAM
 
 "OPAM Install Instructions":http://opam.ocaml.org/doc/Install.html
