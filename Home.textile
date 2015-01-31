@@ -39,7 +39,7 @@ h2. Obtaining the PhyloCSF software
 
 h4. 1. Install the OCaml package manager OPAM
 
-"OPAM Quick Install Instructions":http://opam.ocamlpro.com/doc/Quick_Install.html
+"OPAM Install Instructions":http://opam.ocaml.org/doc/Install.html
 
 This will install a minimal OCaml toolchain (if not already present on your system) and the OPAM package manager. Once it's installed, initialize the installation by running @opam init@ and then set up your environment with @eval $(opam config env)@.
 
