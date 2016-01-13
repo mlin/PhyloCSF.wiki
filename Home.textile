@@ -98,6 +98,7 @@ Details:
 h3. Available phylogenies
 
 "29mammals":http://mlin.github.com/PhyloCSF/29mammals.nh.png 
+"58mammals":http://mlin.github.com/PhyloCSF/58mammals.nh.png 
 "12flies":http://mlin.github.com/PhyloCSF/12flies.nh.png 
 "20flies":http://mlin.github.com/PhyloCSF/20flies.nh.png
 "21mosquitoes":http://mlin.github.com/PhyloCSF/21mosquitoes.nh.png
