@@ -106,6 +106,7 @@ h3. Available phylogenies
 "23flies":http://mlin.github.com/PhyloCSF/23flies.nh.png
 "21mosquitoes":http://mlin.github.com/PhyloCSF/21mosquitoes.nh.png
 "7yeast":http://mlin.github.com/PhyloCSF/7yeast.nh.png
+"26worms":http://mlin.github.com/PhyloCSF/26worms.nh.png
 
 Although your alignments may provide any subset of the species in these phylogenies, some subsets are more useful than others. For example, providing only human/chimp alignments will not lead to informative results. In fact, it is possible for vacuous or nearly-vacuous alignments (representing a reference sequence, but no appropriate informant species) to get a reasonably high score based solely on sequence composition of the reference sequence. (This arises from the generative nature of PhyloCSF's underlying phylogenetic models.) Typically, with informative alignments, the substitution evidence is far stronger than the compositional biases; but in a vacuous alignment there is nothing else to go on. Therefore, it is generally advisable to provide PhyloCSF only with well-populated alignments that are likely to yield informative results about the patterns of codon substitution therein.
 
