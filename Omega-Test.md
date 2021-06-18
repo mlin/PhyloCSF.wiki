@@ -1,6 +1,6 @@
 The "Omega Test" is a simplified operational mode of PhyloCSF that requires fewer pre-computed parameters about the phylogeny under analysis. In particular, while PhyloCSF requires both a phylogenetic tree and "empirical codon models" with thousands of parameters estimated from known coding and non-coding regions aligned in the species of interest, the "Omega Test" requires only a phylogenetic tree. On the other hand, the test is less accurate and slower than the standard PhyloCSF mode.
 
-We used the Omega Test to distinguish coding and non-coding genes in zebrafish RNA-seq data ([Pauli _et al._ 2011](http://genome.cshlp.org/content/22/3/577)). We've also written a brief (dense) description of the [mathematical details](http://mlin.github.com/PhyloCSF/OmegaTest.pdf) of the method.
+We used the Omega Test to distinguish coding and non-coding genes in zebrafish RNA-seq data ([Pauli _et al._ 2011](http://genome.cshlp.org/content/22/3/577)). We've also written a brief (dense) description of the [mathematical details](http://mlin.github.io/PhyloCSF/OmegaTest.pdf) of the method.
 
 # Activating the Omega Test
 
