@@ -2,7 +2,7 @@ h1. PhyloCSF
 
 Maintainer: "Mike Lin":http://www.mlin.net/
 
-[[http://mlin.github.com/PhyloCSF/PhyloCSF.png]]
+[[http://mlin.github.io/PhyloCSF/PhyloCSF.png]]
 
 h2. Introduction
 
@@ -97,17 +97,17 @@ Details:
 
 h3. Available phylogenies
 
-"29mammals":http://mlin.github.com/PhyloCSF/29mammals.nh.png 
-"58mammals":http://mlin.github.com/PhyloCSF/58mammals.nh.png
-"100vertebrates":http://mlin.github.com/PhyloCSF/100vertebrates.nh.png
-"49birds":http://mlin.github.com/PhyloCSF/49birds.nh.png
-"53birds":http://mlin.github.com/PhyloCSF/53birds.nh.png
-"12flies":http://mlin.github.com/PhyloCSF/12flies.nh.png 
-"20flies":http://mlin.github.com/PhyloCSF/20flies.nh.png
-"23flies":http://mlin.github.com/PhyloCSF/23flies.nh.png
-"21mosquitoes":http://mlin.github.com/PhyloCSF/21mosquitoes.nh.png
-"7yeast":http://mlin.github.com/PhyloCSF/7yeast.nh.png
-"26worms":http://mlin.github.com/PhyloCSF/26worms.nh.png
+"29mammals":http://mlin.github.io/PhyloCSF/29mammals.nh.png 
+"58mammals":http://mlin.github.io/PhyloCSF/58mammals.nh.png
+"100vertebrates":http://mlin.github.io/PhyloCSF/100vertebrates.nh.png
+"49birds":http://mlin.github.io/PhyloCSF/49birds.nh.png
+"53birds":http://mlin.github.io/PhyloCSF/53birds.nh.png
+"12flies":http://mlin.github.io/PhyloCSF/12flies.nh.png 
+"20flies":http://mlin.github.io/PhyloCSF/20flies.nh.png
+"23flies":http://mlin.github.io/PhyloCSF/23flies.nh.png
+"21mosquitoes":http://mlin.github.io/PhyloCSF/21mosquitoes.nh.png
+"7yeast":http://mlin.github.io/PhyloCSF/7yeast.nh.png
+"26worms":http://mlin.github.io/PhyloCSF/26worms.nh.png
 
 Although your alignments may provide any subset of the species in these phylogenies, some subsets are more useful than others. For example, providing only human/chimp alignments will not lead to informative results. In fact, it is possible for vacuous or nearly-vacuous alignments (representing a reference sequence, but no appropriate informant species) to get a reasonably high score based solely on sequence composition of the reference sequence. (This arises from the generative nature of PhyloCSF's underlying phylogenetic models.) Typically, with informative alignments, the substitution evidence is far stronger than the compositional biases; but in a vacuous alignment there is nothing else to go on. Therefore, it is generally advisable to provide PhyloCSF only with well-populated alignments that are likely to yield informative results about the patterns of codon substitution therein.
 
@@ -196,7 +196,7 @@ Furthermore, if we didn't even known the strand of transcription for the alignme
 
 There are several possible settings for the @--orf@ option, which enumerate possible ORFs in slightly different ways. The following schematic illustrates these settings, where the red bars indicate stop codons and the green bars indicate start codons in the reference sequence:
 
-[[http://mlin.github.com/PhyloCSF/orf_mode_fig.640.png]]
+[[http://mlin.github.io/PhyloCSF/orf_mode_fig.640.png]]
 
 This assumes that all the illustrated regions are above a minimum length, which can be specified with the @--minCodons@ option. Also, it shows the ORFs only for one reading frame; it's usually desirable to use an ORF search in three or six frames, in which case PhyloCSF will apply the requested strategy to each of the reading frames.
 
