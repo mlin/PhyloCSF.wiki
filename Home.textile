@@ -228,7 +228,7 @@ options:
                         any of the alignments; this does not change the
                         calculation mathematically, but can speed it up
 
-  searching mulitple reading frames and ORFs:
+  searching multiple reading frames and ORFs:
 
     -f1|3|6, --frames=1|3|6
                         how many reading frames to search (default 1)
@@ -263,6 +263,24 @@ This theoretical interpretation is nice to have, at least compared to a purely _
 It can also be helpful to compare the scores of novel regions with positive and negative control sets, e.g. cross-species alignments of orthologous mRNAs of known genes (positive) and long non-coding RNAs or even random non-coding regions (negative), generated using the same alignment pipeline.
 
 Lastly, it is always, always, always a good idea to manually inspect at least some of the alignments for which PhyloCSF reports an interesting score, to ensure you are finding the types of examples you want.
+
+h2. Using PhyloCSF-&Psi; to increase accuracy, set thresholds, and calculate a p-value
+
+The PhyloCSF score is a log-likelihood ratio of a given alignment under coding and non-coding evolutionary models. However, those models provide only an approximation of the likelihoods of actual alignments. Notably, the models assume statistical independence of codon sites, whereas in practice sites are not independent. 
+
+To address this, we defined PhyloCSF-&Psi;, a region-length dependent score based on the empirical distributions of PhyloCSF scores in coding and non-coding regions of various lengths. PhyloCSF-&Psi; estimates the relative likelihood that a raw PhyloCSF score would result from an actual coding or non-coding region of a particular length (Section 4.2 of "Lin et al. 2011":http://bioinformatics.oxfordjournals.org/content/27/13/i275.abstract). This allows several things:
+
+* Estimating how much more likely it is that a coding region of a particular length would get a particular score than a non-coding region. For example, a PhyloCSF-&Psi; score of 20 decibans means that a coding region of that length is $10^{20/10} = 100$ times more likely to get that PhyloCSF score than a non-coding region of that length.
+
+* Setting a score threshold that is meaningful for regions of different lengths.
+
+* Estimating a p-value. The formula for PhyloCSF-&Psi; includes an approximation to the likelihood that a non-coding region of a particular length would get a specified PhyloCSF score. Integrating over all scores above some score provides a p-value for that score.
+
+Computing PhyloCSF-&Psi; requires six precomputed coefficients that depend on the particular multi-species whole-genome alignment being used. The "Psi" directory in the PhyloCSF installation contains files with these six coefficients for many common alignments and PhyloCSF parameters.
+
+Note that the PhyloCSF-&Psi; score will only be meaningful if the PhyloCSF score that is plugged into the PhyloCSF-&Psi; computation was computed using a local alignment extracted from the same multispecies whole-genome alignment and using the same PhyloCSF parameters and strategy as were used to calculate the PhyloCSF-&Psi; coefficients. For example, if using the PhyloCSF-&Psi; coefficients for the 58 placental mammals alignment with @mle@ strategy, the local alignment used as input to PhyloCSF must be extracted from the 100 vertebrates multispecies alignment; sequences from exactly those species not included among the 58 placental mammals most be removed, not more or fewer species; columns containing the final stop codon or gaps in the reference species should be removed; and the score must be computed using the (default) @mle@ strategy with the 58mammals PhyloCSF parameters.
+
+Warning: The PhyloCSF-&Psi; score is not accurate in the case that the local alignment has very few substitutions, either because the phylogenetic branch length of the species present in the local alignment is very low (e.g., only a few closely-related species) or because there is very high nucleotide-level conservation, for example because of overlap with some other functional element. The reason is that although the branch length scaling used by PhyloCSF's @mle@ strategy protects against bias due to low branch length as regards whether the PhyloCSF score is positive or negative, low branch length (or low number of substitutions) tends to compress the score towards 0. The comparison to the precomputed score distributions of coding and non-coding regions will thus not be meaningful.
 
 h2. Batch processing of many alignments
 
