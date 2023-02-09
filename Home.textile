@@ -1,6 +1,6 @@
 h1. PhyloCSF
 
-Maintainer: "Mike Lin":http://www.mlin.net/
+Maintainers: "Mike Lin":http://www.mlin.net/ and "Irwin Jungreis":https://personal.broadinstitute.org/irwin/
 
 [[http://mlin.github.io/PhyloCSF/PhyloCSF.png]]
 
