@@ -100,6 +100,7 @@ h3. Available phylogenies
 "29mammals":http://mlin.github.io/PhyloCSF/29mammals.nh.png 
 "58mammals":http://mlin.github.io/PhyloCSF/58mammals.nh.png
 "100vertebrates":http://mlin.github.io/PhyloCSF/100vertebrates.nh.png
+"120mammals":https://raw.githubusercontent.com/mlin/PhyloCSF/3d29221f8a0d408d48a09ad32cb51400daf253f9/120mammals.nh.png
 "30mammals_mm39":http://mlin.github.io/PhyloCSF/30mammals_mm39.nh.png
 "35vertebrates_mm39":http://mlin.github.io/PhyloCSF/35vertebrates_mm39.nh.png
 "49birds":http://mlin.github.io/PhyloCSF/49birds.nh.png
